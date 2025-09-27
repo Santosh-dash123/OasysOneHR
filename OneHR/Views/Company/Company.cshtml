@@ -1,0 +1,1312 @@
+﻿
+	<div id="global-loader" style="display: none;">
+		<div class="page-loader"></div>
+	</div>
+
+	<!-- Main Wrapper -->
+<div @* class="main-wrapper pt-3 ps-2 pe-2" style="height:615px;" *@ class="content">
+
+		<!-- Breadcrumb -->
+		<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb">
+					<div class="my-auto mb-2">
+						<h2 class="mb-1">Companies</h2>
+						<nav>
+							<ol class="breadcrumb mb-0">
+								<li class="breadcrumb-item">
+									<a href="../template/index.html"><i class="ti ti-smart-home"></i></a>
+								</li>
+								<li class="breadcrumb-item">
+									Application
+								</li>
+								<li class="breadcrumb-item active" aria-current="page">Companies List</li>
+							</ol>
+						</nav>
+					</div>
+					<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+						<div class="me-2 mb-2">
+							<div class="dropdown">
+								<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+									<i class="ti ti-file-export me-1"></i>Export
+								</a>
+								<ul class="dropdown-menu  dropdown-menu-end p-3">
+									<li>
+										<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('companyTable')" class="dropdown-item rounded-1">
+											<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+										</a>
+									</li>
+									<li>
+										<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('companyTable')" class="dropdown-item rounded-1">
+											<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="mb-2">
+							<a href="#" data-bs-toggle="modal" data-bs-target="#add_company" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Company</a>
+						</div>
+						<div class="ms-2 head-icons">
+							<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+								<i class="ti ti-chevrons-up"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+		<!-- /Breadcrumb -->
+
+		<div class="row">
+
+					<!-- Total Companies -->
+					<div class="col-lg-3 col-md-6 d-flex">
+						<div class="card flex-fill">
+							<div class="card-body d-flex align-items-center justify-content-between">
+								<div class="d-flex align-items-center overflow-hidden">
+									<span class="avatar avatar-lg bg-primary flex-shrink-0">
+										<i class="ti ti-building fs-16"></i>
+									</span>
+									<div class="ms-2 overflow-hidden">
+										<p class="fs-12 fw-medium mb-1 text-truncate">Total Companies</p>
+								        <h4 id="totalCompanies">0</h4>
+									</div>
+								</div>
+								<div id="total-chart"></div>
+							</div>
+						</div>
+					</div>
+					<!-- /Total Companies -->
+
+					<!-- Total Companies -->
+					<div class="col-lg-3 col-md-6 d-flex">
+						<div class="card flex-fill">
+							<div class="card-body d-flex align-items-center justify-content-between">
+								<div class="d-flex align-items-center overflow-hidden">
+									<span class="avatar avatar-lg bg-success flex-shrink-0">
+										<i class="ti ti-building fs-16"></i>
+									</span>
+									<div class="ms-2 overflow-hidden">
+										<p class="fs-12 fw-medium mb-1 text-truncate">Active Companies</p>
+								        <h4 id="activeCompanies">0</h4>
+									</div>
+								</div>
+								<div id="active-chart"></div>
+							</div>
+						</div>
+					</div>
+					<!-- /Total Companies -->
+
+					<!-- Inactive Companies -->
+					<div class="col-lg-3 col-md-6 d-flex">
+						<div class="card flex-fill">
+							<div class="card-body d-flex align-items-center justify-content-between">
+								<div class="d-flex align-items-center overflow-hidden">
+									<span class="avatar avatar-lg bg-danger flex-shrink-0">
+										<i class="ti ti-building fs-16"></i>
+									</span>
+									<div class="ms-2 overflow-hidden">
+										<p class="fs-12 fw-medium mb-1 text-truncate">Inactive Companies</p>
+								        <h4 id="inactiveCompanies">0</h4>
+									</div>
+								</div>
+								<div id="inactive-chart"></div>
+							</div>
+						</div>
+					</div>
+					<!-- /Inactive Companies -->
+
+					<!-- Company Location -->
+					<div class="col-lg-3 col-md-6 d-flex">
+						<div class="card flex-fill">
+							<div class="card-body d-flex align-items-center justify-content-between">
+								<div class="d-flex align-items-center overflow-hidden">
+									<span class="avatar avatar-lg bg-skyblue flex-shrink-0">
+										<i class="ti ti-map-pin-check fs-16"></i>
+									</span>
+									<div class="ms-2 overflow-hidden">
+										<p class="fs-12 fw-medium mb-1 text-truncate">Total Clients</p>
+								        <h4 id="newCompanies">0</h4>
+									</div>
+								</div>
+								<div id="location-chart"></div>
+							</div>
+						</div>
+					</div>
+					<!-- /Company Location -->
+
+				</div>
+
+		<!-- /Companies List Page -->
+		@if (TempData["Success"] != null)
+		{
+			<div class="alert alert-success alert-dismissible fade show" role="alert" id="autoHideAlert">
+				@TempData["Success"]
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+		}
+		else if (TempData["Failure"] != null)
+		{
+			<div class="alert alert-danger alert-dismissible fade show" role="alert" id="autoHideAlert">
+				@TempData["Failure"]
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+		}
+		<div class="card">
+			<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+				<h5>Companies List</h5>
+				<div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
+
+					<!-- Date Range (optional, not wired in code) -->
+					@* <div class="me-3">
+						<div class="input-icon-end position-relative">
+							<input type="text" class="form-control date-range bookingrange" placeholder="dd/mm/yyyy - dd/mm/yyyy">
+							<span class="input-icon-addon"><i class="ti ti-chevron-down"></i></span>
+						</div>
+					</div> *@
+
+					<!-- Plan Filter -->
+					<div class="dropdown me-3">
+						<a href="#" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+							Select Plan
+						</a>
+						<ul class="dropdown-menu" id="planFilter">
+							<li><a href="#" class="dropdown-item filter-plan" data-plan-id="">All</a></li>
+							<li><a href="#" class="dropdown-item filter-plan" data-plan-id="1">Monthly</a></li>
+							<li><a href="#" class="dropdown-item filter-plan" data-plan-id="2">Early</a></li>
+						</ul>
+					</div>
+
+					<!-- Status Filter -->
+					<div class="dropdown me-3">
+						<a href="#" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+							Select Status
+						</a>
+						<ul class="dropdown-menu" id="statusFilter">
+							<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+							<li><a href="#" class="dropdown-item filter-status" data-status="1">Active</a></li>
+							<li><a href="#" class="dropdown-item filter-status" data-status="0">Inactive</a></li>
+						</ul>
+					</div>
+
+					<!-- Sort Filter -->
+					<div class="dropdown">
+						<a href="#" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+							Sort By: Last 7 Days
+						</a>
+						<ul class="dropdown-menu" id="sortFilter">
+							<li><a href="#" class="dropdown-item filter-sort" data-filter="recent">Recently Added</a></li>
+							<li><a href="#" class="dropdown-item filter-sort" data-filter="asc">Ascending</a></li>
+							<li><a href="#" class="dropdown-item filter-sort" data-filter="desc">Descending</a></li>
+							<li><a href="#" class="dropdown-item filter-sort" data-filter="lastMonth">Last Month</a></li>
+							<li><a href="#" class="dropdown-item filter-sort" data-filter="last7days">Last 7 Days</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="card-body p-0">
+				<div class="table-responsive">
+					<table id="companyTable" class="table datatable">
+						<thead class="thead-light">
+							<tr>
+								@* <th>
+									<div class="d-flex align-items-center gap-2">
+										<div class="form-check form-check-md m-0">
+											<input id="selectAll" class="form-check-input" type="checkbox">
+										</div>
+
+										<button type="button" class="btn btn-sm btn-outline-danger" id="deleteSelectedBtn" data-bs-toggle="tooltip" title="Delete All Company">
+											<i class="ti ti-trash"></i> 
+										</button>
+									</div>
+								</th> *@
+								<th>Sl. No</th>
+								<th>Company Name</th>
+								<th>Email</th>
+								<th>Account URL</th>
+								<th>Plan</th>
+								<th>Created Date</th>
+								<th>Status</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<!-- Rows will be rendered dynamically -->
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+       <!-- /Companies List Page -->
+			
+
+		<!-- Add Company -->
+	@using (Html.BeginForm("InsertCompany", "Company", FormMethod.Post, new { enctype = "multipart/form-data", id = "InsertCompanyForm", onsubmit = "return CheckAllFieldOnAddCompany()" }))
+		{
+			<div class="modal fade" id="add_company">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h4 class="modal-title">Add New Company</h4>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="ti ti-x"></i>
+							</button>
+						</div>
+
+						<div class="modal-body pb-0">
+							<div class="row">
+							<div class="col-md-12">
+								<div class="d-flex align-items-center justify-content-between bg-light w-100 rounded p-3 mb-4">
+
+									<div class="d-flex align-items-center">
+										<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+											<img id="profilePreview" src="../assets/img/profiles/avatar-30.jpg"
+												 alt="img" class="rounded-circle" width="120" height="120">
+										</div>
+
+										<div class="profile-upload">
+											<div class="mb-2">
+												<h6 class="mb-1">Upload Profile Image</h6>
+												<p class="fs-12 text-muted">Image should be below 4 MB</p>
+											</div>
+											<div class="profile-uploader d-flex align-items-center">
+												<label class="drag-upload-btn btn btn-sm btn-primary me-2 mb-0">
+													Upload
+													<input type="file" name="CompanyProfileImage"
+														   class="form-control image-sign d-none"
+														   accept="image/*" onchange="previewProfileImage(event)">
+												</label>
+												<a href="javascript:void(0);"
+												   class="btn btn-light btn-sm" onclick="resetProfileImage()">Cancel</a>
+											</div>
+										</div>
+									</div>
+
+									<div>
+										<button id="voiceBtn" class="btn btn-outline-primary btn-sm d-flex align-items-center" title="Speak Here It Will Automatically Fill Your Field ...">
+											<i class="bi bi-mic"></i>
+										</button>
+									</div>
+								</div>
+							</div>
+
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Name <span class="text-danger">*</span></label>
+										<input type="text" name="Name" id="name" class="form-control">
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Email Address</label>
+										<input type="email" name="Email" id="email" class="form-control">
+									</div>
+								</div>
+
+								<div class="col-md-12">
+									<div class="mb-3">
+										<label class="form-label">Account URL</label>
+										<input type="text" name="AccountURL" id="accounturl" class="form-control">
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Phone Number <span class="text-danger">*</span></label>
+									<input type="text" name="PhoneNumber" id="phonenumber" class="form-control" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)">
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Website</label>
+										<input type="text" name="Website" id="website" class="form-control">
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Password <span class="text-danger">*</span></label>
+										<div class="pass-group">
+										    <input type="password" name="Password" id="Password" class="form-control pass-input">
+											<span class="ti ti-eye-off toggle-password" onclick="togglePassword(this)"></span>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+										<div class="pass-group">
+											<input type="password" name="ConfirmPassword" id="ConfirmPassword" class="form-control pass-input">
+											<span class="ti ti-eye-off toggle-password" onclick="togglePassword(this)"></span>
+										</div>
+										<span id="passwordError" class="text-danger fs-12 d-none">Password and Confirm Password do not match</span>
+									</div>
+								</div>
+
+								<div class="col-md-12">
+									<div class="mb-3">
+										<label class="form-label">Address</label>
+									<input type="text" name="Address" id="Address" class="form-control">
+									</div>
+								</div>
+
+								<div class="col-md-6 d-none">
+									<div class="mb-3">
+										<label class="form-label">Plan Name</label>
+										<select class="select form-select">
+											<option>Select</option>
+											<option>Advanced</option>
+											<option>Basic</option>
+											<option>Enterprise</option>
+										</select>
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3">
+										<label for="PlanTypeId" class="form-label">Plan Type <span class="text-danger">*</span></label>
+										@Html.DropDownList("PlanTypeId", (List<SelectListItem>)ViewBag.PlanType, "Select", new { @class = "form-select", @id = "PlanTypeId", @name = "PlanTypeId" })
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3">
+										<label for="CurrencyId" class="form-label">Currency <span class="text-danger">*</span></label>
+										@Html.DropDownList("CurrencyId", (List<SelectListItem>)ViewBag.Currency, "Select", new { @class = "form-select", @id = "CurrencyId", @name = "CurrencyId" })
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3">
+										<label for="Language" class="form-label">Language <span class="text-danger">*</span></label>
+										@Html.DropDownList("Language", (List<SelectListItem>)ViewBag.Language, "Select", new { @class = "form-select", @id = "Language", @name = "Language" })
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3">
+										<label for="Status" class="form-label">Status</label>
+										@Html.DropDownList("Status", new List<SelectListItem> {
+									new SelectListItem { Text = "Active", Value = "true" },
+									new SelectListItem { Text = "Inactive", Value = "false" }
+									}, "Select", new { @class = "form-select", @id = "Status", @name = "Status" })
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="modal-footer">
+							<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary">Add Company</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		}
+
+		<!-- /Add Company -->
+
+		<!-- Edit Company -->
+	@using (Html.BeginForm("InsertCompany", "Company", FormMethod.Post, new { enctype = "multipart/form-data", id = "EditCompanyForm", onsubmit = "return CheckAllFieldOnEditCompany()" }))
+		{
+		 <div class="modal fade" id="edit_company">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Edit Company</h4>
+						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+							<i class="ti ti-x"></i>
+						</button>
+					</div>
+						<div class="modal-body pb-0">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">
+										<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-2 flex-shrink-0 text-dark frames">
+										<img id="editcompanyimage" src="../assets/img/profiles/avatar-30.jpg" alt="img" class="rounded-circle">
+										</div>
+										<div class="profile-upload">
+											<div class="mb-2">
+												<h6 class="mb-1">Upload Profile Image</h6>
+												<p class="fs-12">Image should be below 4 mb</p>
+											</div>
+											<div class="profile-uploader d-flex align-items-center">
+												<div class="drag-upload-btn btn btn-sm btn-primary me-2">
+													Upload
+												<input type="file" name="CompanyProfileImage" class="form-control image-sign" multiple="" onchange="EditPreviewProfileImage(event)">
+												</div>
+												<a href="javascript:void(0);" class="btn btn-light btn-sm" onclick="EditResetProfileImage()">Cancel</a>
+											</div>
+
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Name <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="Name">
+										<input type="hidden" id="Id" name="Id">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Email Address</label>
+										<input type="email" class="form-control" name="Email">
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="mb-3">
+										<label class="form-label">Account URL</label>
+									<input type="text" class="form-control" name="AccountURL">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Phone Number <span class="text-danger"> *</span></label>
+									<input type="text" class="form-control" name="PhoneNumber">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Website</label>
+									<input type="text" class="form-control" name="Website">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3 ">
+										<label class="form-label">Password <span class="text-danger"> *</span></label>
+										<div class="pass-group">
+										<input type="password" class="pass-input form-control" name="Password">
+										<span class="ti toggle-password ti-eye-off" onclick="togglePassword(this)"></span>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3 ">
+										<label class="form-label">Confirm Password <span class="text-danger"> *</span></label>
+										<div class="pass-group">
+										<input type="password" class="pass-input form-control" name="ConfPassword" >
+										<span class="ti toggle-passwords ti-eye-off" onclick="togglePassword(this)"></span>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="mb-3">
+										<label class="form-label">Address</label>
+										<input type="text" class="form-control" name="Address">
+									</div>
+								</div>
+							
+								<div class="col-md-3">
+									<div class="mb-3">
+									<label for="PlanTypeIdEdit" class="form-label">Plan Type <span class="text-danger">*</span></label>
+										@Html.DropDownList("PlanTypeIdEdit", (List<SelectListItem>)ViewBag.PlanType, "Select", new { @class = "form-select", @id = "PlanTypeIdEdit" })
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3">
+									<label for="CurrencyIdEdit" class="form-label">Currency <span class="text-danger">*</span></label>
+										@Html.DropDownList("CurrencyIdEdit", (List<SelectListItem>)ViewBag.Currency, "Select", new { @class = "form-select", @id = "CurrencyIdEdit" })
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3">
+										<label for="LanguageEdit" class="form-label">Language <span class="text-danger">*</span></label>
+										@Html.DropDownList("LanguageEdit", (List<SelectListItem>)ViewBag.Language, "Select", new { @class = "form-select", @id = "LanguageEdit" })
+									</div>
+								</div>
+
+								<div class="col-md-3">
+									<div class="mb-3 ">
+										<label class="form-label">Status</label>
+										<select class="form-select" id="StatusEdit" name="StatusEdit">
+											<option>Select</option>
+											<option value="true">Active</option>
+											<option value="false">Inactive</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary" OnclientClick="return CallPageValidation();">Save Changes</button>
+						</div>
+				</div>
+			</div>
+		</div>
+	}
+		<!-- /Edit Company -->
+
+		<!-- Upgrade Information -->
+		<div class="modal fade" id="upgrade_info">
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Upgrade Package</h4>
+						<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+							<i class="ti ti-x"></i>
+						</button>
+					</div>
+					<div class="p-3 mb-1">
+						<div class="rounded bg-light p-3">
+							<h5 class="mb-3">Current Plan Details</h5>
+							<div class="row align-items-center">
+								<div class="col-md-4">
+									<div class="mb-3">
+										<p class="fs-12 mb-0">Company Name</p>
+										<p class="text-gray-9">BrightWave Innovations</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<p class="fs-12 mb-0">Plan Name</p>
+										<p class="text-gray-9">Advanced</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<p class="fs-12 mb-0">Plan Type</p>
+										<p class="text-gray-9">Monthly</p>
+										
+										
+
+									</div>
+								</div>
+							</div>
+							<div class="row align-items-center">
+								<div class="col-md-4">
+									<div class="mb-3">
+										<p class="fs-12 mb-0">Price</p>
+										<p class="text-gray-9">200</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<p class="fs-12 mb-0">Register Date</p>
+										<p class="text-gray-9">12 Sep 2024</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<p class="fs-12 mb-0">Expiring On</p>
+										<p class="text-gray-9">11 Oct 2024</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<form action="../template/companies.html">
+						<div class="modal-body pb-0">
+							<h5 class="mb-4">Change Plan</h5>
+							<div class="row">
+								<div class="col-md-6">
+									<div class="mb-3 ">
+										<label class="form-label">Plan Name <span class="text-danger">*</span></label>
+										<select class="select">
+											<option>Select</option>
+											<option>Advanced</option>
+											<option>Basic</option>
+											<option>Enterprise</option>
+										</select>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3 ">
+										<label class="form-label">Plan Type <span class="text-danger">*</span></label>
+										<select class="select">
+											<option>Select</option>
+											<option>Monthly</option>
+											<option>Yearly</option>
+										</select>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Ammount<span class="text-danger">*</span></label>
+										<input type="text" class="form-control">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Payment Date <span class="text-danger">*</span></label>
+										<div class="input-icon-end position-relative">
+											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
+											<span class="input-icon-addon">
+												<i class="ti ti-calendar text-gray-7"></i>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Next Payment Date <span class="text-danger">*</span></label>
+										<div class="input-icon-end position-relative">
+											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
+											<span class="input-icon-addon">
+												<i class="ti ti-calendar text-gray-7"></i>
+											</span>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Expiring On <span class="text-danger">*</span></label>
+										<div class="input-icon-end position-relative">
+											<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
+											<span class="input-icon-addon">
+												<i class="ti ti-calendar text-gray-7"></i>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary">Save Changes</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		<!-- /Upgrade Information -->
+	<!-- Company Detail -->
+	<div class="modal fade" id="company_detail">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content shadow-sm rounded-3 border-0">
+
+				<!-- Header -->
+				<div class="modal-header">
+					<h5 class="modal-title fw-semibold">Company Details</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+
+				<!-- Top section: Logo and Basic Info -->
+				<div class="col-md-12">
+					<div class="d-flex align-items-center bg-light w-100 rounded p-3 mb-4">
+						<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+							<img id="companyLogo" src="../template/assets/img/company/company-01.svg" alt="Company Logo" class="rounded-circle" width="120" height="120">
+						</div>
+						<div class="profile-info">
+							<div class="v fw-medium mb-1" id="companyName" readonly></div>
+							<div class="v mb-0" id="companyEmail" readonly></div>
+						</div>
+						<span id="companyStatus" class="badge ms-3" style="margin-right:10px;"></span>
+					</div>
+				</div>
+
+				<!-- Body -->
+				<div class="modal-body row g-3">
+					<!-- Basic Info -->
+					<div class="col-md-4">
+						<label class="form-label">Account URL</label>
+						<div class="form-control" id="companyUrl" readonly></div>
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Phone Number</label>
+						<div class="form-control" id="companyPhone" readonly></div>
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Website</label>
+						<div class="form-control" id="companyWebsite" readonly></div>
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Currency</label>
+						<div class="form-control" id="currency" readonly></div>
+					</div>
+					<div class="col-md-8">
+						<label class="form-label">Address</label>
+						<div class="form-control" id="address" readonly></div>
+					</div>
+
+					<!-- Plan Details -->
+					<div class="col-md-4">
+						<label class="form-label">Plan Type</label>
+						<div class="form-control" id="companyPlanType" readonly></div>
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Register Date</label>
+						<div class="form-control" id="companyCreatedOn" readonly></div>
+					</div>
+				</div>
+
+				<!-- Footer -->
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+		<!-- Delete Modal -->
+		<div class="modal fade" id="delete_modal">
+			<div class="modal-dialog modal-dialog-centered modal-sm">
+				<div class="modal-content">
+					<div class="modal-body text-center">
+						<span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
+							<i class="ti ti-trash-x fs-36"></i>
+						</span>
+						<h4 class="mb-1">Confirm Delete</h4>
+						<p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
+						<div class="d-flex justify-content-center">
+							<a href="javascript:void(0);" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</a>
+							<a href="../template/companies.html" class="btn btn-danger">Yes, Delete</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- /Delete Modal -->
+
+	</div>
+	
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/common/common.js"></script>
+<script src="~/js/pagevalidations/pagevalidations.js"></script>
+
+<script>
+	$(document).ready(function () {
+		loadPlanTypeDropdown();
+		CountCompanyDetails();
+		loadCompanies();
+		renderCompanyTable();
+	});
+
+	let selectedStatus = -1;
+	let selectedFilter = null;
+	let selectedPlanId = -1;
+
+	function CountCompanyDetails() {
+		$.ajax({
+			url: '/Company/GetCompanyCounts',
+			type: 'GET',
+			success: function (data) {
+				//console.log("Company Counts:", data);
+				$('#totalCompanies').text(data.TotalCompanies);
+				$('#activeCompanies').text(data.ActiveCompanies);
+				$('#inactiveCompanies').text(data.InactiveCompanies);
+				$('#newCompanies').text(data.NewCompanies);
+			},
+			error: function (xhr, status, error) {
+				console.error("AJAX error:", status, error);
+			}
+		});
+	}
+
+	function loadPlanTypeDropdown() {
+		$.ajax({
+			url: '/Company/GetPlanTypes',
+			type: 'GET',
+			success: function (data) {
+				const $dropdown = $('#planTypeDropdown');
+				$dropdown.empty().append('<option>Select</option>');
+				$.each(data, function (index, item) {
+					$dropdown.append(`<option value="${item.Id}">${item.PlanType}</option>`);
+				});
+			},
+			error: function () {
+				console.error('Failed to load plan types');
+			}
+		});
+	}
+
+	function loadCompanies() {
+		$.ajax({
+			url: '/Company/GetCompanies',
+			type: 'GET',
+			data: {
+				status: selectedStatus,
+				filter: selectedFilter,
+				planTypeId: selectedPlanId
+			},
+			success: function (data) {
+				renderCompanyTable(data);
+			},
+			error: function (err) {
+				console.error(err);
+				toastr.error('Failed to load companies.');
+			}
+		});
+	}
+
+	// Attach dropdown click handlers using event delegation
+	$(document).on("click", ".filter-status", function () {
+		debugger;
+		const value = $(this).data("status");
+		selectedStatus = value === "" ? -1 : parseInt(value);
+		loadCompanies();
+	});
+
+	$(document).on("click", ".filter-sort", function () {
+		const value = $(this).data("filter");
+		selectedFilter = value || null;
+		loadCompanies();
+	});
+
+	$(document).on("click", ".filter-plan", function () {
+		const value = $(this).data("plan-id");
+		selectedPlanId = value === "" ? -1 : parseInt(value);
+		loadCompanies();
+	});
+
+	function renderCompanyTable(companies) {
+		let tableBody = '';
+		let slno = 0;
+		if (companies.length === 0) {
+			tableBody = `<tr><td colspan="8" class="text-center">No companies found.</td></tr>`;
+		} else {
+			// <td>
+			// 				<div class="form-check form-check-md">
+			// 					<input class="form-check-input company-checkbox" type="checkbox" data-id="${company.Id}">
+			// 				</div>
+			// 			</td>
+			companies.forEach(company => {
+				slno ++;
+				tableBody += `
+					<tr>
+						<td>${slno}</td>
+						<td>
+							<div class="d-flex align-items-center file-name-icon">
+								<a href="#" class="avatar avatar-md border rounded-circle">
+									<img src="${company.CompanyProfileImagePath ?? '../assets/img/profiles/avatar-30.jpg'}"
+									class="img-fluid" alt="img">
+								</a>
+								<div class="ms-2">
+									<h6 class="fw-medium"><a href="#">${company.CompanyName}</a></h6>
+								</div>
+							</div>
+						</td>
+						<td>${company.Email}</td>
+						<td>${company.AccountURL}</td>
+						<td><div class="d-flex align-items-center justify-content-between"><p class="mb-0 me-2">${company.PlanType || "N/A"}</p></div></td>
+						<td>${formatDate(company.CreatedOn)}</td>
+						<td>
+							<span class="badge badge-${company.Status === 'Active' ? 'success' : 'danger'} d-inline-flex align-items-center badge-xs">
+								<i class="ti ti-point-filled me-1"></i>${company.Status}
+							</span>
+						</td>
+						<td>
+							<div class="action-icon d-inline-flex">
+								<a href="#" class="me-2" onclick="GetParticularCompany(${company.Id})"><i class="ti ti-eye"></i></a>
+								<a href="javascript:void(0);" class="me-2" onclick="openEditModal(${company.Id})">
+									<i class="ti ti-edit"></i>
+								</a>
+								<a href="javascript:void(0);" class="delete-btn" data-id="${company.Id}">
+									<i class="ti ti-trash"></i>
+								</a>
+							</div>
+						</td>
+					</tr>
+				`;
+			});
+		}
+
+		$('.datatable tbody').html(tableBody);
+	}
+
+	function formatDate(dateString) {
+		if (!dateString) return '';
+		const date = new Date(dateString);
+		return date.toLocaleDateString('en-GB'); // Format: dd/mm/yyyy
+	}
+
+	document.getElementById("InsertCompanyForm").addEventListener("submit", function (e) {
+		let password = document.getElementById("Password").value.trim();
+		let confirmPassword = document.getElementById("ConfirmPassword").value.trim();
+		let errorSpan = document.getElementById("passwordError");
+
+		if (password.length < 6) {
+			e.preventDefault();
+			errorSpan.textContent = "Password must be at least 6 characters long";
+			errorSpan.classList.remove("d-none");
+			return false;
+		}
+
+		if (password !== confirmPassword) {
+			e.preventDefault();
+			errorSpan.textContent = "Password and Confirm Password do not match";
+			errorSpan.classList.remove("d-none");
+			return false;
+		}
+
+		errorSpan.classList.add("d-none"); // hide error
+		return true;
+	});
+
+
+	//Get Particular Company
+	function GetParticularCompany(id) {
+		$.ajax({
+			url: '/Company/GetParticularCompanie',  
+			type: 'GET',
+			data: { Id: id },
+			success: function (response) {
+				if (response && response.length > 0) {
+					// finally show modal
+					$("#company_detail").modal("show");
+
+					let company = response[0]; 
+
+					// Bind values to modal fields
+					$("#companyLogo").attr("src", company.CompanyProfileImagePath || "../assets/img/profiles/avatar-30.jpg");
+					$("#companyName").text(company.CompanyName || "");
+					$("#companyEmail").text(company.Email || "").attr("href", "mailto:" + company.Email);
+					$("#companyUrl").text(company.AccountURL || "");
+					$("#companyPlanType").text(company.PlanType || "");
+					$("#companyPhone").text(company.PhoneNumber || "");
+					$("#companyWebsite").text(company.Website || "");
+					$("#currency").text(company.Currency || "");
+					$("#address").text(company.Address || "");
+					$("#companyCreatedOn").text(company.CreatedOn ? new Date(company.CreatedOn).toLocaleDateString() : "");
+
+					if (company.Status === "Active") {
+						$("#companyStatus").removeClass("badge-danger").addClass("badge-success").html('<i class="ti ti-point-filled"></i> Active');
+					} else {
+						$("#companyStatus").removeClass("badge-success").addClass("badge-danger").html('<i class="ti ti-point-filled"></i> Inactive');
+					}
+
+				}
+			},
+			error: function (xhr) {
+				alert("Error fetching company details.");
+			}
+		});
+	}
+	function openEditModal(id) {
+		$.ajax({
+			url: '/Company/EditCompany', 
+			type: 'GET',
+			data: { id: id },
+			success: function (response) {
+				if (response && response.value && response.value.length > 0) {
+					let company = response.value[0];
+					$('#edit_company input[name="Name"]').val(company.CompanyName);
+					$('#edit_company input[name="Id"]').val(company.Id);
+					$('#edit_company input[name="Email"]').val(company.Email);
+					$('#edit_company input[name="AccountURL"]').val(company.AccountURL);
+					$('#edit_company input[name="Website"]').val(company.Website);
+					$('#edit_company input[name="PhoneNumber"]').val(company.PhoneNumber);
+					$('#edit_company input[name="Password"]').val(company.Password);
+					$('#edit_company input[name="ConfPassword"]').val(company.Password);
+					$('#edit_company input[name="Address"]').val(company.Address);
+
+					$('#PlanTypeIdEdit').val(company.PlanTypeId);
+					$('#CurrencyIdEdit').val(company.CurrencyId);
+					$('#LanguageEdit').val(company.Language);
+					$('#StatusEdit').val(company.Status === "Active" ? "true" : "false");
+
+					if (company.CompanyProfileImagePath) {
+						$('#edit_company img').attr('src', company.CompanyProfileImagePath);
+					}
+					else
+					{
+						$('#edit_company img').attr('src', '../assets/img/profiles/avatar-30.jpg');
+                    }
+
+					$('#edit_company').modal('show');
+				}
+			},
+			error: function () {
+				alert('Error loading company details.');
+			}
+		});
+	}
+
+	// Select/Deselect all
+	$(document).on("change", "#selectAll", function () {
+		$(".company-checkbox").prop("checked", $(this).prop("checked"));
+	});
+
+	// Sync "Select All" with individual checkboxes
+	$(document).on("change", ".company-checkbox", function () {
+		let total = $(".company-checkbox").length;
+		let checked = $(".company-checkbox:checked").length;
+
+		// If all are checked → selectAll checked
+		// If any unchecked → selectAll unchecked
+		$("#selectAll").prop("checked", total === checked);
+	});
+
+	// Single delete
+	$(document).on("click", ".delete-btn", function () {
+		let id = $(this).data("id");
+		// let isChecked = $(`.company-checkbox[data-id="${id}"]`).prop("checked");
+
+		// if (!isChecked) {
+		// 	alert("Please select the checkbox before deleting this company.");
+		// 	return;
+		// }
+
+		deleteCompanies([id]); 
+	});
+
+	// Bulk delete
+	$("#deleteSelectedBtn").on("click", function () {
+		let selectedIds = $(".company-checkbox:checked").map(function () {
+			return $(this).data("id");
+		}).get();
+
+		if (selectedIds.length === 0) {
+			alert("Please select at least one company to delete.");
+			return;
+		}
+
+		deleteCompanies(selectedIds);
+	});
+
+
+	// Call API / Ajax
+	function deleteCompanies(ids) {
+		if (!confirm("Are you sure you want to delete the selected companies?")) return;
+
+		$.ajax({
+			url: '/Company/DeleteCompanies',
+			type: 'POST',
+			contentType: 'application/json',
+			data: JSON.stringify(ids),
+			success: function (res) {
+				alert(res.message);
+				loadCompanies();
+			},
+			error: function () {
+				alert("Error deleting companies.");
+			}
+		});
+	}
+
+	 setTimeout(function () {
+			var alertElement = document.getElementById("autoHideAlert");
+			if (alertElement) {
+				var bsAlert = new bootstrap.Alert(alertElement);
+				bsAlert.close();
+			}
+     }, 30000);
+	
+</script>
+<!-- Speech Recognition And Input Automatically In Field -->
+<script>
+	let recognition;
+	let currentStep = 0;
+	let fields = ["name", "email", "accounturl", "phonenumber", "website","Password", "ConfirmPassword", "Address"];
+
+	if ("webkitSpeechRecognition" in window) {
+		recognition = new webkitSpeechRecognition();
+		recognition.continuous = false;
+		recognition.interimResults = false;
+		recognition.lang = "en-US";
+
+		document.getElementById("voiceBtn").addEventListener("click", () => {
+			currentStep = 0;
+			askNextField();
+		});
+
+		recognition.onresult = function (event) {
+			let speechResult = event.results[0][0].transcript;
+			console.log("You said:", speechResult);
+
+			if (fields[currentStep] === "email") {
+				speechResult = speechResult
+					.replace(/\s+at\s+/g, "\u0040")
+					.replace(/\s+dot\s+/g, ".")
+					.replace(/\s+/g, "");
+			}
+
+			if (fields[currentStep] === "accounturl") {
+				speechResult = speechResult
+					.replace(/\s+forward slash\s+/g, "/")
+					.replace(/\s+backward slash\s+/g, "\\")
+					.replace(/\s+dot\s+/g, ".")
+					.replace(/\s+/g, "");
+			}
+
+			if (fields[currentStep] === "phonenumber") {
+					speechResult = speechResult.replace(/\s+/g, "");
+					let numericResult = speechResult.replace(/[^0-9]/g, "");
+
+					if (speechResult !== numericResult) {
+						speak("Please tell me only numeric digits from 0 to 9.", () => {
+							askNextField(); 
+						});
+						return;
+					}
+
+					if (numericResult.length > 10) {
+						numericResult = numericResult.substring(0, 10);
+						speak("Phone number cannot be more than 10 digits. Please try again.", () => {
+							askNextField(); 
+						});
+						return;
+					}
+
+					if (numericResult.length !== 10) {
+						speak("Please provide a valid 10 digit phone number.", () => {
+							askNextField(); 
+						});
+						return;
+					}
+
+					speechResult = numericResult;
+			}
+
+			if (fields[currentStep] === "website") {
+				speechResult = speechResult.replace(/\s+dot\s+/g, ".").replace(/\s+/g, "");
+				let urlPattern = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/;
+				if (!urlPattern.test(speechResult)) {
+					speak("Please provide a valid website address.", () => {
+						askNextField();
+					});
+					return;
+				}
+			}
+
+			if (fields[currentStep] === "Password") {
+				speechResult = speechResult.trim();
+				if (speechResult.length < 6) {
+				speak("Password must be at least 6 characters long.", () => {
+					askNextField();
+				});
+				return;
+			}
+				// let passwordPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{6,}$/;
+				// if (!passwordPattern.test(speechResult)) {
+				// 	speak("Password must be at least 6 characters and include uppercase, lowercase and a number.", () => {
+				// 		askNextField(); 
+				// 	});
+				// 	return;
+				// }
+				window.capturedPassword = speechResult;
+			}
+
+			if (fields[currentStep] === "ConfirmPassword") {
+				speechResult = speechResult.trim();
+				if (speechResult !== window.capturedPassword) {
+					speak("Confirm password does not match the password. Please try again.", () => {
+						askNextField();
+					});
+					return;
+				}
+			}
+			if (fields[currentStep] === "address") {
+				speechResult = speechResult
+					.replace(/\bdot\b/gi, ".")     
+					.replace(/\bcomma\b/gi, ",")    
+					.replace(/\bslash\b/gi, "/")   
+					.replace(/\bbackslash\b/gi, "\\")
+					.replace(/\bdash\b/gi, "-")     
+					.replace(/\bspace\b/gi, " ");  
+			}	
+			
+			document.getElementById(fields[currentStep]).value = speechResult;
+
+			currentStep++;
+			if (currentStep < fields.length) {
+				askNextField();
+			} else {
+				speak("All details captured successfully.");
+			}
+		};
+
+		recognition.onerror = function (event) {
+			console.error("Speech recognition error", event.error);
+			speak("Sorry, I didn't catch that. Please try again.");
+		};
+	} else {
+		alert("Your browser does not support Speech Recognition. Use Chrome.");
+	}
+
+	function askNextField() {
+		let prompts = {
+			name: "Please tell me your name.",
+			email: "Please tell me your email address.",
+			accounturl: "Please tell me your account url.",
+			phonenumber: "Please tell me your phone number.",
+			website: "Please tell me your website.",
+			Password: "Please tell me your password.",
+			ConfirmPassword: "Please tell me your confirm password.",
+			Address: "Please tell me your Address.",
+		};
+		let field = fields[currentStep];
+		speak(prompts[field], () => {
+			recognition.start();
+		});
+	}
+
+	function speak(text, callback) {
+		let synth = window.speechSynthesis;
+		let utterThis = new SpeechSynthesisUtterance(text);
+		utterThis.onend = function () {
+			if (callback) callback();
+		};
+		synth.speak(utterThis);
+	}
+</script>
+ 
+<script>
+		var ExportUtils = {
+		exportTableToPDF: function (tableId) {
+			const { jsPDF } = window.jspdf;
+			var doc = new jsPDF();
+
+			var table = document.getElementById(tableId);
+
+			// Get today's date
+			var today = new Date();
+			var dateStr = today.toLocaleDateString("en-IN", {
+				year: "numeric",
+				month: "short",
+				day: "numeric"
+			});
+
+			// Heading
+			var heading = "Report for " + tableId;
+
+			// Add heading + date
+			doc.setFontSize(14);
+			doc.text(heading, 14, 15);   // X=14, Y=15
+			doc.setFontSize(10);
+			doc.text(dateStr, 14, 22);
+
+			// Convert table to array
+			var headers = [];
+			var data = [];
+			table.querySelectorAll("thead tr th").forEach(th => headers.push(th.innerText));
+			data.push(headers);
+			table.querySelectorAll("tbody tr").forEach(tr => {
+				var row = [];
+				tr.querySelectorAll("td").forEach(td => row.push(td.innerText));
+				data.push(row);
+			});
+
+			// Add table with spacing after heading
+			doc.autoTable({
+				startY: 28, // so table starts below heading/date
+				head: [headers],
+				body: data.slice(1),
+			});
+
+			// Save PDF
+			doc.save(tableId + "_" + dateStr.replace(/ /g, "_") + ".pdf");
+		},
+
+		exportTableToExcel: function (tableId) {
+			var table = document.getElementById(tableId);
+			var html = table.outerHTML.replace(/ /g, '%20');
+
+			var a = document.createElement('a');
+			a.href = 'data:application/vnd.ms-excel,' + html;
+			a.download = tableId + '.xls';
+			a.click();
+		}
+	};
+
+	 
+</script>

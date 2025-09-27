@@ -1,0 +1,1925 @@
+﻿@{
+	ViewData["Title"] = "Home Page";
+}
+
+<!-- Main Wrapper -->
+<div class="main-wrapper pt-3 ps-2 pe-2" style="height:615px;">
+<!-- Breadcrumb for Navigational Path -->
+<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+	<div class="my-auto mb-2">
+		<h2 class="mb-1">Clients</h2>
+		<nav>
+			<ol class="breadcrumb mb-0">
+				<li class="breadcrumb-item">
+					<a href="index.html"><i class="ti ti-smart-home"></i></a>
+				</li>
+				<li class="breadcrumb-item">
+					Employee
+				</li>
+				<li class="breadcrumb-item active" aria-current="page">Client List</li>
+			</ol>
+		</nav>
+	</div>
+	<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+		<div class="me-2 mb-2">
+			<div class="d-flex align-items-center border bg-white rounded p-1 me-2 icon-list">
+				@* <a href="clients.html" class="btn btn-icon btn-sm active bg-primary text-white me-1" id="listViewBtn"><i class="ti ti-list-tree"></i></a>
+								<a href="clients-grid.html" class="btn btn-icon btn-sm"><i class="ti ti-layout-grid" id="gridViewBtn"></i></a> *@
+				<a href="javascript:void(0);" class="btn btn-icon btn-sm bg-primary text-white me-1" id="listViewBtn">
+					<i class="ti ti-list-tree"></i>
+				</a>
+				<a href="javascript:void(0);" class="btn btn-icon btn-sm" id="gridViewBtn">
+					<i class="ti ti-layout-grid"></i>
+				</a>
+
+			</div>
+		</div>
+		<div class="me-2 mb-2">
+			<div class="dropdown">
+				<a href="javascript:void(0);"  class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+					<i class="ti ti-file-export me-1"></i>Export
+				</a>
+				<ul class="dropdown-menu  dropdown-menu-end p-3">
+					<li>
+						<a href="javascript:void(0);" onclick="downloadClientListAsPDF()" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+					</li>
+					<li>
+						<a href="javascript:void(0);" onclick="downloadClientListAsExcel()" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="mb-2">
+			<a href="#" data-bs-toggle="modal" data-bs-target="#add_client" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Client</a>
+		</div>
+		<div class="ms-2 head-icons">
+			<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+				<i class="ti ti-chevrons-up"></i>
+			</a>
+		</div>
+	</div>
+</div>
+<!-- /Breadcrumb -->
+
+<!-- Clients Info -->
+<div class="row">
+	<div class="col-xl-3 col-md-6 d-flex">
+		<div class="card flex-fill">
+			<div class="card-body">
+				<div class="d-flex align-items-center justify-content-between">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-pink-transparent border border-pink d-flex align-items-center justify-content-center">
+								<i class="ti ti-users-group text-pink fs-18"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Total Clients</p>
+							<h4 id="totalClients">0</h4>
+						</div>
+					</div>
+					<span class="badge bg-transparent-purple d-inline-flex align-items-center fw-normal">
+						<i class="ti ti-arrow-wave-right-down me-1"></i>
+						+19.01%
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-3 col-md-6 d-flex">
+		<div class="card flex-fill">
+			<div class="card-body">
+				<div class="d-flex align-items-center justify-content-between">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-success-transparent border border-success d-flex align-items-center justify-content-center">
+								<i class="ti ti-user-share fs-18"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Active Clients</p>
+							<h4 id="activeClients">0</h4>
+						</div>
+					</div>
+					<span class="badge bg-transparent-primary text-primary d-inline-flex align-items-center fw-normal">
+						<i class="ti ti-arrow-wave-right-down me-1"></i>
+						+19.01%
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-3 col-md-6 d-flex">
+		<div class="card flex-fill">
+			<div class="card-body">
+				<div class="d-flex align-items-center justify-content-between">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-danger-transparent border border-danger d-flex align-items-center justify-content-center">
+								<i class="ti ti-user-pause fs-18"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Inactive Clients</p>
+							<h4 id="inactiveClients">0</h4>
+						</div>
+					</div>
+					<span class="badge bg-transparent-dark text-dark d-inline-flex align-items-center fw-normal">
+						<i class="ti ti-arrow-wave-right-down me-1"></i>
+						+19.01%
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-3 col-md-6 d-flex">
+		<div class="card flex-fill">
+			<div class="card-body">
+				<div class="d-flex align-items-center justify-content-between">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-info-transparent border border-info d-flex align-items-center justify-content-center">
+								<i class="ti ti-user-plus fs-18"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">New Clients</p>
+							<h4 id="newClients">0</h4>
+						</div>
+					</div>
+					<span class="badge bg-transparent-secondary text-dark d-inline-flex align-items-center fw-normal">
+						<i class="ti ti-arrow-wave-right-down me-1"></i>
+						+19.01%
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Clients Info -->
+
+
+<!-- /Common Filterization for client list and grid-->
+<div class="card">
+	<div class="card-body">
+		<div class="d-flex justify-content-between align-items-center">
+			<h5 class="">Filterization</h5>
+			<div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
+				<div class="dropdown me-3">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Select Status
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1 filter-status" data-status="1">Active</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1 filter-status" data-status="0">Inactive</a>
+						</li>
+					</ul>
+				</div>
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-sm btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Sort By : Last 7 Days
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li><a href="javascript:void(0);" class="dropdown-item rounded-1 filter-sort" data-filter="recent">Recently Added</a></li>
+						<li><a href="javascript:void(0);" class="dropdown-item rounded-1 filter-sort" data-filter="asc">Ascending</a></li>
+						<li><a href="javascript:void(0);" class="dropdown-item rounded-1 filter-sort" data-filter="desc">Descending</a></li>
+						<li><a href="javascript:void(0);" class="dropdown-item rounded-1 filter-sort" data-filter="lastMonth">Last Month</a></li>
+						<li><a href="javascript:void(0);" class="dropdown-item rounded-1 filter-sort" data-filter="last7days">Last 7 Days</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+</div>
+
+<!-- /Common Filterization for client list and grid-->
+
+<!-- Clients list -->
+<div class="card" id="clientlist">
+	<div class="card-header d-flex  justify-content-between flex-wrap row-gap-3">
+		<h5>Client Lists</h5>
+		
+	</div>
+	<div class="card-body p-0">
+		<div class="custom-datatable-filter table-responsive " id="clientTable">
+			<table class="table datatable">
+				<thead class="thead-light">
+					<tr>
+						<th class="no-sort">
+							<div class="form-check form-check-md">
+								<input class="form-check-input" type="checkbox" id="select-all">
+							</div>
+						</th>
+						<th>Client ID</th>
+						<th>Client Name</th>
+						<th>Company Name</th>
+						<th>Email</th>
+						<th>Phone</th>
+						<th>Status</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody id="clientTableBody">
+					
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<!-- /Clients list -->
+
+<!-- Clients Grid -->
+<div class="card" id="clientgrid">
+	<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+		<h5>Client Grid</h5>
+
+	</div>
+	<div class="row" id="clientGridContainer">
+		
+		
+	</div>
+</div>
+<!-- /Clients Grid -->
+
+<!-- Add Client -->
+<div class="modal fade" id="add_client">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Add New Client</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+			<form action="Home/Index" method="post" id="clientForm" enctype="multipart/form-data">
+				<div class="contact-grids-tab">
+					<ul class="nav nav-underline" id="myTab" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#basic-info" type="button" role="tab" aria-selected="true">Basic Information</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="address-tab" data-bs-toggle="tab" data-bs-target="#address" type="button" role="tab" aria-selected="false">Permissions</button>
+						</li>
+					</ul>
+				</div>
+				<div class="tab-content" id="myTabContent">
+					<div class="tab-pane fade show active" id="basic-info" role="tabpanel" aria-labelledby="info-tab" tabindex="0">
+						<div class="modal-body pb-0 ">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">
+										<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-2 flex-shrink-0 text-dark frames">
+											<i class="ti ti-photo"></i>
+										</div>
+										<div class="profile-upload">
+											<div class="mb-2">
+												<h6 class="mb-1">Upload Profile Image</h6>
+												<p class="fs-12">Image should be below 4 mb</p>
+											</div>
+											<div class="profile-uploader d-flex align-items-center">
+												<div class="drag-upload-btn btn btn-sm btn-primary me-2">
+													Upload
+													<input type="file" class="form-control image-sign" multiple="" name="CompanyLogo">
+												</div>
+												<a href="javascript:void(0);" class="btn btn-light btn-sm">Cancel</a>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">First Name <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="FirstName" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Last Name</label>
+										<input type="text" class="form-control" name="LastName">
+									</div>
+								</div>
+								@* <div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Username <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="UserName">
+									</div>
+								</div> *@
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Email<span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="EmailId" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Phone Number <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="PhoneNumber" required maxlength="10">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">PAN Card</label>
+										<input type="text" class="form-control" name="PANCARD" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Company Name</label>
+										<input type="text" class="form-control" name="CompanyName" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Year Of Establishment</label>
+										<input type="text" class="form-control" name="YearOfEstablishment" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">GST Number</label>
+										<input type="text" class="form-control" name="GSTNO" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3 ">
+										<label class="form-label">Password <span class="text-danger"> *</span></label>
+										<div class="pass-group">
+											<input type="password" class="pass-input form-control" name="Password">
+											<span class="ti toggle-password ti-eye-off"></span>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3 ">
+										<label class="form-label">Confirm Password <span class="text-danger"> *</span></label>
+										<div class="pass-group">
+											<input type="password" class="pass-inputs form-control">
+											<span class="ti toggle-passwords ti-eye-off"></span>
+										</div>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary">Save </button>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="address" role="tabpanel" aria-labelledby="address-tab" tabindex="0">
+						<div class="modal-body pb-0 ">
+							<div class="card bg-light-500 shadow-none">
+								<div class="card-body d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+									<h6>Enable Options</h6>
+									<div class="d-flex align-items-center justify-content-end">
+										<div class="form-check form-check-md form-switch me-2">
+											<label class="form-check-label mt-0">
+												<input class="form-check-input me-2" type="checkbox" role="switch">
+												Enable all Module
+											</label>
+										</div>
+										<div class="form-check form-check-md d-flex align-items-center">
+											<label class="form-check-label mt-0">
+												<input class="form-check-input" type="checkbox" checked="">
+												Select All
+											</label>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="table-responsive permission-table border rounded">
+								<table class="table">
+									<tbody>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch" checked>
+														Holidays
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox" checked="">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Leaves
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Clients
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Projects
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Tasks
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Chats
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Assets
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Timing Sheets
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success_modal">Save </button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+<!-- /Add Client -->
+
+<!-- Edit Client -->
+<div class="modal fade" id="edit_client">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Client</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+			<form action="clients.html">
+				
+				<div class="contact-grids-tab">
+
+					<ul class="nav nav-underline" id="myTab2" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active" id="info-tab2" data-bs-toggle="tab" data-bs-target="#basic-info2" type="button" role="tab" aria-selected="true">Basic Information</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="address-tab2" data-bs-toggle="tab" data-bs-target="#address2" type="button" role="tab" aria-selected="false">Permissions</button>
+						</li>
+					</ul>
+				</div>
+				<div class="tab-content" id="myTabContent2">
+					<div class="tab-pane fade show active" id="basic-info2" role="tabpanel" aria-labelledby="info-tab2" tabindex="0">
+						<div class="modal-body pb-0 ">
+							<input type="hidden" name="UserId">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">
+										<!-- Avatar Display -->
+										<div id="editClientAvatar" class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-2 flex-shrink-0 text-dark frames" style="width: 100px; height: 100px;">
+											<i class="ti ti-photo"></i>
+										</div>
+
+										<!-- Upload Option -->
+										<div class="profile-upload">
+											<div class="mb-2">
+												<h6 class="mb-1">Upload Profile Image</h6>
+												<p class="fs-12">Image should be below 4 MB</p>
+											</div>
+											<div class="profile-uploader d-flex align-items-center">
+												<div class="drag-upload-btn btn btn-sm btn-primary me-2">
+													Upload
+													<input type="file" name="EditCompanyLogo" id="EditCompanyLogo" class="form-control image-sign" accept="image/*" />
+												</div>
+												<a href="javascript:void(0);" class="btn btn-light btn-sm">Cancel</a>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">First Name <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="EditFirstName" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Last Name</label>
+										<input type="text" class="form-control" name="EditLastName" >
+									</div>
+								</div>
+								@* <div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Username <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="UserName">
+									</div>
+								</div> *@
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Email<span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="EditEmailId">
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Phone Number <span class="text-danger"> *</span></label>
+										<input type="text" class="form-control" name="EditPhoneNumber" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">PAN Card</label>
+										<input type="text" class="form-control" name="EditPANCARD" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Company Name</label>
+										<input type="text" class="form-control" name="EditCompanyName" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">Year Of Establishment</label>
+										<input type="text" class="form-control" name="EditYearOfEstablishment" required>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label">GST Number</label>
+										<input type="text" class="form-control" name="EditGSTNO" required>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary">Save </button>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="address2" role="tabpanel" aria-labelledby="address-tab2" tabindex="0">
+						<div class="modal-body pb-0 ">
+							<div class="card bg-light-500 shadow-none">
+								<div class="card-body d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+									<h6>Enable Options</h6>
+									<div class="d-flex align-items-center justify-content-end">
+										<div class="form-check form-check-md form-switch me-2">
+											<label class="form-check-label mt-0">
+												<input class="form-check-input me-2" type="checkbox" role="switch">
+												Enable all Module
+											</label>
+										</div>
+										<div class="form-check form-check-md d-flex align-items-center">
+											<label class="form-check-label mt-0">
+												<input class="form-check-input" type="checkbox" checked="">
+												Select All
+											</label>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="table-responsive permission-table border rounded">
+								<table class="table">
+									<tbody>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch" checked>
+														Holidays
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox" checked="">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox" checked>
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch" checked>
+														Leaves
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center" checked>
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Clients
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Projects
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox" checked>
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Tasks
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox" checked>
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Chats
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox" checked>
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Assets
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="form-check form-check-md form-switch me-2">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input me-2" type="checkbox" role="switch">
+														Timing Sheets
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Read
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Write
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Create
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Delete
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Import
+													</label>
+												</div>
+											</td>
+											<td>
+												<div class="form-check form-check-md d-flex align-items-center">
+													<label class="form-check-label mt-0">
+														<input class="form-check-input" type="checkbox">
+														Export
+													</label>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary">Save </button>
+						</div>
+
+
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+<!-- /Edit Client -->
+
+
+<!-- Add Client Success -->
+<div class="modal fade" id="success_modal" role="dialog">
+	<div class="modal-dialog modal-dialog-centered modal-sm">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="text-center p-3">
+					<span class="avatar avatar-lg avatar-rounded bg-success mb-3"><i class="ti ti-check fs-24"></i></span>
+					<h5 class="mb-2">Client Added Successfully</h5>
+					<p class="mb-3">
+						Stephan Peralt has been added with Client ID : <span class="text-primary">#CLT - 0024</span>
+					</p>
+					<div>
+						<div class="row g-2">
+							<div class="col-6">
+								<a href="clients.html" class="btn btn-dark w-100">Back to List</a>
+							</div>
+							<div class="col-6">
+								<a href="client-details.html" class="btn btn-primary w-100">Detail Page</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Add Client Success -->
+
+
+<!-- Delete Modal -->
+<div class="modal fade" id="delete_modal">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			
+			<div class="modal-body text-center">
+				<input type="hidden" id="deleteUserId" />
+				<span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
+					<i class="ti ti-trash-x fs-36"></i>
+				</span>
+				<h4 class="mb-1">Confirm Delete</h4>
+				<p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
+				<div class="d-flex justify-content-center">
+					<a href="javascript:void(0);" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</a>
+					<a href="javascript:void(0);" class="btn btn-danger" id="confirmDelete">Yes, Delete</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+<!-- /Delete Modal -->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<!-- jsPDF & autoTable for PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+<!-- SheetJS for Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+	$(document).ready(function () {
+		// Show list view by default
+			$('#clientlist').show();     
+			$('#clientgrid').hide();
+			
+			// Handle list view button click
+			$('#listViewBtn').on('click', function () {
+				$('#clientlist').show();
+				$('#clientgrid').hide();
+				//$('#clientGridView').hide();
+
+				// Update button active state
+				$('#listViewBtn').addClass('bg-primary text-white');
+				$('#gridViewBtn').removeClass('bg-primary text-white');
+
+			});
+
+			// Handle grid view button click
+			$('#gridViewBtn').on('click', function () {
+				$('#clientgrid').show();
+				$('#clientlist').hide();
+				//$('#clientGridView').show();
+
+				// Update button active state
+				$('#gridViewBtn').addClass('bg-primary text-white');
+				$('#listViewBtn').removeClass('bg-primary text-white');
+			});
+
+		GetAllEmployees();
+		loadClientCounts();
+		bindEditClientModal();
+	    handleClientUpdate();
+
+	});
+
+	  //client Edit
+	function bindEditClientModal() {
+		debugger;
+		$(document).on("click", ".edit-client", function () {
+			var userId = $(this).data("userid");
+
+			$.ajax({
+				url: '/Home/GetClientById',
+				type: 'GET',
+				data: { id: ID },
+				success: function (data) {
+					if (data) {
+						$('#edit_client input[name="ID"]').val(data.ID);
+						$('#edit_client input[name="EditFirstName"]').val(data.FirstName);
+						$('#edit_client input[name="EditLastName"]').val(data.LastName);
+						$('#edit_client input[name="EditPhoneNumber"]').val(data.PhoneNumber);
+						$('#edit_client input[name="EditEmailId"]').val(data.EmailId);
+						$('#edit_client input[name="EditCompanyName"]').val(data.CompanyName);
+						$('#edit_client input[name="EditPANCARD"]').val(data.PANCARD);
+						$('#edit_client input[name="EditYearOfEstablishment"]').val(data.YearOfEstablishment);
+						$('#edit_client input[name="EditGSTNO"]').val(data.GSTNO);
+						const $avatar = $('#edit_client').find(".avatar");
+
+					if (data.CompanyLogo) {
+						let imageUrl = data.CompanyLogo.startsWith("/")
+							? window.location.origin + data.CompanyLogo
+							: data.CompanyLogo;
+
+						$avatar.html(`<img src="${imageUrl}" class="w-100 h-100 rounded-circle" alt="Profile Image" />`);
+					} else {
+						$avatar.html('<i class="ti ti-photo"></i>');
+					}
+						// if (data.CompanyLogo) {
+						
+						// let imageUrl = data.CompanyLogo.startsWith("/")
+						// 	? window.location.origin + data.CompanyLogo
+						// 	: data.CompanyLogo;
+
+						// $(".avatar").html(`<img src="${imageUrl}" class="w-100 h-100 rounded-circle" alt="Profile Image" />`);
+					 //    } else {
+						// // No image available — show fallback icon
+						// $(".avatar").html('<i class="ti ti-photo"></i>');
+					 //    }
+					}
+				}
+			});
+		});
+	}
+
+	// Function to handle client update
+	function handleClientUpdate() {
+		$('#edit_client .btn-primary').on('click', function (event) {
+			event.preventDefault();
+
+			const formData = new FormData();
+			formData.append("UserId", $('input[name="ID"]').val());
+			formData.append("FirstName", $('input[name="EditFirstName"]').val());
+			formData.append("LastName", $('input[name="EditLastName"]').val());
+			formData.append("PhoneNumber", $('input[name="EditPhoneNumber"]').val());
+			formData.append("EmailId", $('input[name="EditEmailId"]').val());
+			formData.append("CompanyName", $('input[name="EditCompanyName"]').val());
+			formData.append("PANCARD", $('input[name="EditPANCARD"]').val());
+			formData.append("YearOfEstablishment", $('input[name="EditYearOfEstablishment"]').val());
+			formData.append("GSTNO", $('input[name="EditGSTNO"]').val());
+			//formData.append("ExistingLogo", $('#logoPreview').attr('src'));
+
+
+			$.ajax({
+				url: '/Home/UpdateClient',
+				type: 'POST',
+				data: formData,
+				contentType: false,
+				processData: false,
+				success: function (res) {
+					if (res.success) {
+						toastr.success("Updated Successfully");
+						$('#edit_client').modal('hide');
+						setTimeout(() => location.reload(), 1000);
+					} else {
+						toastr.error("Update failed");
+					}
+				}
+			});
+		});
+	}
+
+	// When delete icon is clicked
+	$(document).on("click", ".delete-client", function () {
+		var userId = $(this).data("userid");
+		$('#deleteUserId').val(userId); // Set it for later use in confirm
+	});
+	// delete client
+	$('#confirmDelete').click(function () {
+		var userId = $('#deleteUserId').val();
+
+		$.ajax({
+			url: '/Home/DeleteClient',
+			type: 'POST',
+			data: { userId: userId },
+			success: function (res) {
+				if (res.success) {
+					toastr.success("Client deleted successfully.");
+					$('#delete_modal').modal('hide');
+					location.reload(); // ✅ optional reload
+				} else {
+					toastr.error("Delete failed.");
+				}
+			},
+			error: function () {
+				toastr.error("Error occurred while deleting.");
+			}
+		});
+	});
+	
+	let selectedStatus = -1;
+	let selectedFilter = null;
+	let latestClientData = [];
+	$(document).on("click", ".filter-status", function () {
+		selectedStatus = $(this).data("status");
+		GetAllEmployees(selectedStatus, selectedFilter);
+	});
+
+	$(document).on("click", ".filter-sort", function () {
+		selectedFilter = $(this).data("filter");
+		GetAllEmployees(selectedStatus, selectedFilter);
+});
+	function GetAllEmployees(status = -1, filter = null) {
+	$.ajax({
+		url: '/Home/GetClients',
+		type: 'GET',
+		data: {
+			status: status,
+			filter: filter
+		},
+		success: function (data) {
+			latestClientData = data;
+			const $tbody = $("#clientTableBody");
+			const $grid = $("#clientGridContainer");
+
+			$tbody.empty();
+			$grid.empty();
+
+			$.each(data, function (i, client) {
+				let statusBadgeClass = client.IsActive ? "badge-success" : "badge-danger";
+				let statusText = client.IsActive ? "Active" : "Inactive";
+				const imagePath = client.CompanyLogo || '/assets/img/users/default-avatar.jpg';
+				const fullImageUrl = imagePath.startsWith('/uploads/') ? imagePath : '/assets/img/users/default-avatar.jpg';
+				// List Row (table)
+				const row = `
+					<tr>
+						<td>
+							<div class="form-check form-check-md">
+								<input class="form-check-input" type="checkbox">
+							</div>
+						</td>
+						<td>${client.ID || ''}</td>
+						<td>
+							<div class="d-flex align-items-center file-name-icon">
+								<a href="client-details.html" class="avatar avatar-md border avatar-rounded">
+									<img src="${fullImageUrl}" class="img-fluid" alt="img">
+								</a>
+								<div class="ms-2">
+									<h6 class="fw-medium"><a href="client-details.html">${client.Name || ''}</a></h6>
+									<span class="fs-12 fw-normal">CEO</span>
+								</div>
+							</div>
+						</td>
+						<td>${client.CompanyName || ''}</td>
+						<td>${client.EmailId || ''}</td>
+						<td>${client.PhoneNumber || ''}</td>
+						<td>
+							<span class="badge ${statusBadgeClass} d-inline-flex align-items-center badge-xs">
+								<i class="ti ti-point-filled me-1"></i>${statusText}
+							</span>
+						</td>
+						<td>
+							<div class="action-icon d-inline-flex">
+								<a href="#" class="me-2 edit-client" data-userid="${client.UserId}" data-bs-toggle="modal" data-bs-target="#edit_client">
+									<i class="ti ti-edit"></i>
+								</a>
+								<a href="javascript:void(0);" class="delete-client" data-userid="${client.UserId}" data-bs-toggle="modal" data-bs-target="#delete_modal">
+									<i class="ti ti-trash"></i>
+								</a>
+							</div>
+						</td>
+					</tr>
+				`;
+				$tbody.append(row);
+
+				// Grid Card
+				const card = `
+					<div class="col-xl-3 col-lg-4 col-md-6">
+						<div class="card">
+							<div class="card-body">
+								<div class="d-flex justify-content-between align-items-start mb-2">
+									<div class="form-check form-check-md">
+										<input class="form-check-input" type="checkbox">
+									</div>
+									<div>
+										<a href="client-details.html" class="avatar avatar-xl avatar-rounded online border p-1 border-primary rounded-circle">
+											<img src="${fullImageUrl}" class="img-fluid h-auto w-auto" alt="img">
+										</a>
+									</div>
+									<div class="dropdown">
+										<button class="btn btn-icon btn-sm rounded-circle" type="button" data-bs-toggle="dropdown">
+											<i class="ti ti-dots-vertical"></i>
+										</button>
+										<ul class="dropdown-menu dropdown-menu-end p-3">
+											<li>
+												<a class="dropdown-item rounded-1 edit-client" href="javascript:void(0);" data-userid="${client.UserId}" data-bs-toggle="modal" data-bs-target="#edit_client">
+													<i class="ti ti-edit me-1"></i>Edit
+												</a>
+											</li>
+											<li>
+												<a class="dropdown-item rounded-1 delete-client" href="javascript:void(0);" data-userid="${client.UserId}" data-bs-toggle="modal" data-bs-target="#delete_modal">
+													<i class="ti ti-trash me-1"></i>Delete
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+								<div class="text-center mb-3">
+									<h6 class="mb-1"><a href="client-details.html">${client.Name || ''}</a></h6>
+									<span class="badge bg-pink-transparent fs-10 fw-medium">CEO</span>
+								</div>
+								<div>
+									<p class="mb-2 text-truncate">Project: Office Management App</p>
+									<div class="progress progress-xs mb-2">
+										<div class="progress-bar bg-purple" role="progressbar" style="width: 60%"></div>
+									</div>
+									<div class="d-flex align-items-center justify-content-between">
+										<div class="avatar-list-stacked avatar-group-sm">
+											<!-- Optional team avatars -->
+										</div>
+										<span class="text-purple">60%</span>
+									</div>
+								</div>
+								<div class="d-flex align-items-center justify-content-between border-top pt-3 mt-3">
+									<div>
+										<p class="mb-1 fs-12">Company</p>
+										<h6 class="fw-normal text-truncate">${client.CompanyName || ''}</h6>
+									</div>
+									<div class="icons-social d-flex align-items-center">
+										<a href="#" class="avatar avatar-rounded avatar-sm bg-light me-2"><i class="ti ti-message"></i></a>
+										<a href="#" class="avatar avatar-rounded avatar-sm bg-light"><i class="ti ti-phone"></i></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				`;
+				$grid.append(card);
+			});
+		},
+		error: function (xhr, status, error) {
+			console.error('Error fetching clients:', error);
+			toastr.error('An error occurred while loading clients.');
+		}
+	});
+}
+
+
+	function downloadClientListAsPDF() {
+		const { jsPDF } = window.jspdf;
+		const doc = new jsPDF();
+
+		const tableData = latestClientData.map(client => [
+			client.UserId,
+			client.Name,
+			client.CompanyName,
+			client.EmailId,
+			client.PhoneNumber,
+			client.IsActive ? 'Active' : 'Inactive'
+		]);
+
+		doc.autoTable({
+			head: [['User ID', 'Name', 'Company', 'Email', 'Phone', 'Status']],
+			body: tableData,
+		});
+
+		doc.save('Client_List.pdf');
+	}
+	function downloadClientListAsExcel() {
+		const ws_data = [
+			['User ID', 'Name', 'Company', 'Email', 'Phone', 'Status']
+		];
+
+		latestClientData.forEach(client => {
+			ws_data.push([
+				client.UserId,
+				client.Name,
+				client.CompanyName,
+				client.EmailId,
+				client.PhoneNumber,
+				client.IsActive ? 'Active' : 'Inactive'
+			]);
+		});
+
+		const wb = XLSX.utils.book_new();
+		const ws = XLSX.utils.aoa_to_sheet(ws_data);
+		XLSX.utils.book_append_sheet(wb, ws, "Clients");
+		XLSX.writeFile(wb, "Client_List.xlsx");
+	}
+
+
+	////////////////////////////
+
+	//Dashboard COunt
+		function loadClientCounts() {
+		$.ajax({
+			url: '/Home/GetClientCounts', // Adjust the endpoint if needed
+			type: 'GET',
+			success: function (data) {
+				$('#totalClients').text(data.TotalClients);
+				$('#activeClients').text(data.ActiveClients);
+				$('#inactiveClients').text(data.InactiveClients);
+				$('#newClients').text(data.NewClients);
+			},
+			error: function () {
+				console.error("Failed to load client dashboard counts.");
+			}
+		});
+	}
+</script>
+
+
+
+
+
+
+

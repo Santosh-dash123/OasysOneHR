@@ -1,0 +1,292 @@
+﻿<div class="content">
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Policies</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">
+						HR
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Policies</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+			<div class="me-2 mb-2">
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('policyTable')" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('policyTable')" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="mb-2">
+				<a href="#" data-bs-toggle="modal" data-bs-target="#add_policy" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Policy</a>
+			</div>
+			<div class="head-icons ms-2">
+				<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+					<i class="ti ti-chevrons-up"></i>
+				</a>
+			</div>
+		</div>
+	</div>
+	<!-- /Breadcrumb -->
+	<!-- Policy list -->
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+			<h5>Policies List</h5>
+			<div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
+				<div class="me-3">
+					<div class="input-icon-end position-relative">
+						<input type="text" class="form-control date-range bookingrange" placeholder="dd/mm/yyyy - dd/mm/yyyy">
+						<span class="input-icon-addon">
+							<i class="ti ti-chevron-down"></i>
+						</span>
+					</div>
+				</div>
+				<div class="dropdown me-3">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Department
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1">Designing</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1">Developer</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1">DevOps</a>
+						</li>
+					</ul>
+				</div>
+				<!-- Sort Filter -->
+				<div class="dropdown sort-dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Sort By : Ascending
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li><a href="#" class="dropdown-item rounded-1" data-value="RECENTLYADDED">Recently Added</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="ASCENDING">Ascending</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="DESCENDING">Descending</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="LASTMONTH">Last Month</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="LAST7DAYS">Last 7 Days</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="card-body p-0">
+			<div class="custom-datatable-filter table-responsive">
+				<table class="table datatable" id="policyTable">
+					<thead class="thead-light">
+						<tr>
+							<th>Sl No.</th>
+							@* <th class="no-sort">
+								<div class="form-check form-check-md">
+									<input class="form-check-input" type="checkbox" id="select-all">
+								</div>
+							</th> *@
+							<th>Name</th>
+							<th>Department</th>
+							<th>Description</th>
+							<th>Created Date</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<!-- /Policylist list -->
+</div>
+
+<!-- Add Policy -->
+<div class="modal fade" id="add_policy" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+
+			<!-- Header -->
+			<div class="modal-header">
+				<h4 class="modal-title">Add Policy</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+
+			<!-- Form -->
+			<form action="../policy.html" id="addPolicyForm">
+				<div class="modal-body pb-0">
+					<div class="row">
+
+						<!-- Policy Name -->
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="policyName" class="form-label">Policy Name</label>
+								<input type="text" class="form-control" id="policyName" placeholder="Enter policy name">
+							</div>
+						</div>
+
+						<!-- Department -->
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="DepartmentId" class="form-label">Department</label>
+								<select class="form-select" id="DepartmentId">
+									<option value="">Select Department</option>
+									<!-- Dynamically populate options here -->
+								</select>
+							</div>
+						</div>
+
+						<!-- Appraisal Date -->
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="apprasialDate" class="form-label">Appraisal Date</label>
+								<input type="date" class="form-control" id="apprasialDate">
+							</div>
+						</div>
+
+						<!-- Upload Policy -->
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="policyimage" class="form-label">Upload Policy</label>
+								<div class="policy-upload d-flex flex-column align-items-center">
+									<div id="policyPreview"
+										 class="mb-2 rounded-circle border border-dashed d-flex align-items-center justify-content-center"
+										 style="width:80px;height:80px;overflow:hidden;">
+										<img src="../assets/img/folder-open.svg" alt="Upload Icon" id="previewImage"
+											 style="width:100%;height:100%;object-fit:cover;">
+									</div>
+									<h6 class="fs-12 fw-normal mb-2">Drag and drop your files</h6>
+									<div class="drag-upload-btn bg-primary mb-0">
+										<i class="ti ti-upload me-1"></i>Upload
+										<input type="file" class="form-control image-sign" id="policyimage" multiple>
+										
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Description -->
+						<div class="col-md-12">
+							<div class="mb-3">
+								<label for="description" class="form-label">Description</label>
+								<textarea class="form-control" id="description" rows="3" placeholder="Enter description"></textarea>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<!-- Footer -->
+				<div class="modal-footer">
+					<button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add Policy</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- /Add Policy -->
+<!-- Edit  Policy -->
+<div class="modal fade" id="editpolicymodal">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Policy</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+			<form action="../policy.html" id="editupolicyform">
+				<input type="hidden" id="editPolicyId">
+				@* <input type="hidden" id="editUserProfile"> *@
+				<div class="modal-body pb-0">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="mb-3">
+								<label class="form-label">Policy Name</label>
+								<input type="text" class="form-control" value="Leave Policy" id="editpolicyname">
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="mb-3">
+								<label class="form-label">Department</label>
+								<select id="editdepartment" name="DepartmentId" class="form-select"></select> 
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="mb-3">
+								<label class="form-label">Appraisal Date</label>
+								<input type="date" class="form-control" id="editapprasialDate">
+								@* <textarea class="form-control">Guidelines regarding employee absences from work</textarea> *@
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="mb-3">
+								<label class="form-label">Upload Policy</label>
+								<div class="policy-upload d-flex flex-column align-items-center">
+									<div class="policy-upload-bg mb-2 rounded-circle d-flex align-items-center justify-content-center bg-primary-transparent">
+										<span><img id="editpolicyimagePreview" src="../assets/img/folder-open.svg" alt="Img" class="img-fluid"></span>
+									</div>
+									<h6 class="fs-12 fw-normal mb-2">Drag and drop your files</h6>
+									<div class="drag-upload-btn bg-primary mb-0">
+										<i class="ti ti-upload me-1"></i>Upload
+										<input type="file" class="form-control  image-sign" multiple="" id="editpolicyimage">
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-12">
+							<div class="mb-3">
+								<label class="form-label">Description</label>
+								<textarea class="form-control" id="editdescription"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add Policy</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+<!-- /Edit  Policy -->
+
+<!-- Delete Modal -->
+<div class="modal fade" id="delete_modal">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
+					<i class="ti ti-trash-x fs-36"></i>
+				</span>
+				<h4 class="mb-1">Confirm Delete</h4>
+				<p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
+				<div class="d-flex justify-content-center">
+					<button type="button" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" class="btn btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /Delete Modal -->
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/common/common.js"></script>
+<script src="~/js/policy/policy.js"></script>

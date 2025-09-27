@@ -1,0 +1,217 @@
+﻿@model IEnumerable<OneHR.Models.TrainingType>
+<style>
+	#trainingTypeTable td{
+		text-align:left;
+	}
+</style>
+<div class="content" style="padding:11px;">
+
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Training Type</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../template/index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">Performance</li>
+					<li class="breadcrumb-item active" aria-current="page">Training Type</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+			<div class="me-2 mb-2">
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('trainingTypeTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+							</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('trainingTypeTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="mb-2">
+				<a href="#" data-bs-toggle="modal" data-bs-target="#add_training_type"
+				   class="btn btn-primary d-flex align-items-center">
+					<i class="ti ti-circle-plus me-2"></i>Add Training type
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Training Type List -->
+	<div class="card">
+
+		<!-- Filters -->
+		<div class="card-body border-bottom">
+			<div class="row g-3 align-items-center">
+				<!-- Left side: Search box -->
+				<div class="col-md-4">
+					<h4>Filterization</h4>
+				</div>
+
+				<!-- Right side: Sort Filter -->
+				<div class="col-md-8 d-flex justify-content-md-end">
+
+					<div class="dropdown me-3">
+						<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+							Select Status
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end p-3">
+							<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+							<li><a href="#" class="dropdown-item filter-status" data-status="1">Active</a></li>
+							<li><a href="#" class="dropdown-item filter-status" data-status="0">InActive</a></li>
+						</ul>
+					</div>
+					<div class="dropdown">
+						<a href="#" class="btn btn-white dropdown-toggle d-inline-flex align-items-center" id="sortdrp" data-bs-toggle="dropdown">
+							Sort By: Last 7 Days
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end" id="sortFilter">
+							<a href="#" class="dropdown-item filter-sort" data-filter="recentlyadded">Recently Added</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="asc">Ascending</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="desc">Descending</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="lastmonth">Last Month</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="last7days">Last 7 Days</a>
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table class="table datatable" id="trainingTypeTable">
+					<thead class="thead-light">
+						<tr >
+							<th style="text-align:center;">Sl No.</th>
+							<th>Type</th>
+							<th>Description</th>
+							<th>Status</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						@{
+							var count = 1;
+						}
+						@foreach (var item in Model)
+						{
+							<tr data-id="@item.ID">
+								<td style="text-align:center;">@count</td>
+								<td>@item.TrainingTypeName</td>
+								<td style="white-space: pre-wrap;">@item.TDescription</td>
+
+								<td class="status" data-status="@(item.Status == "Active" ? 1 : 0)">
+									<span class="badge @(item.Status == "Active" ? "bg-success" : "bg-danger")">
+										@item.Status
+									</span>
+								</td>
+								<td>
+									<div class="action-icon d-inline-flex gap-3">
+										<button class="btn btn-lg p-0 edit-btn" data-id="@item.ID" style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-edit"></i>
+										</button>
+										<button class="btn btn-lg p-0 delete-btn" data-id="@item.ID" style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-trash"></i>
+										</button>
+									</div>
+								</td>
+							</tr>
+							count++;
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Add Training Type Modal -->
+<div class="modal fade" id="add_training_type">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Add Training Type</h4>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<form id="addTrainingTypeForm">
+				<div class="modal-body pb-0">
+					<div class="mb-3">
+						<label class="form-label">Type</label>
+						<input type="text" name="TrainingTypeName" id="TrainingTypeName" class="form-control" />
+						<span id="TrainingTypeNameError" class="text-danger small"></span>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Description</label>
+						<textarea name="TDescription" class="form-control"></textarea>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Status</label>
+						<select name="Status" class="form-select">
+							<option value="">Select</option>
+							<option>Active</option>
+							<option>Inactive</option>
+						</select>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add Training Type</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Edit Training Type Modal -->
+<div class="modal fade" id="edit_training_type">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Training Type</h4>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<form id="editTrainingTypeForm">
+				<input type="hidden" id="edit_trainingid" name="ID" />
+				<div class="modal-body pb-0">
+					<div class="mb-3">
+						<label class="form-label">Type</label>
+						<input type="text" name="TrainingTypeName" class="form-control" />
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Description</label>
+						<textarea name="TDescription" class="form-control"></textarea>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Status</label>
+						<select name="Status" class="form-select">
+							<option value="">Select</option>
+							<option>Active</option>
+							<option>Inactive</option>
+						</select>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Save Changes</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/common/common.js"></script>
+<script src="~/js/trainingtype/trainingtypes.js"></script>

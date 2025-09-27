@@ -1,0 +1,415 @@
+﻿<div class="content">
+
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">User Report</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">
+						HR
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">User Report</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+			<div class="mb-2">
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('usertable')" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('usertable')" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+						</li>
+					</ul>
+				</div>
+
+			</div>
+			<div class="head-icons ms-2">
+				<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+					<i class="ti ti-chevrons-up"></i>
+				</a>
+			</div>
+		</div>
+	</div>
+	<!-- /Breadcrumb -->
+	<div class="row">
+		<div class="col-xl-6 d-flex">
+			<div class="row flex-fill">
+				<!-- Total Users -->
+				<div class="col-lg-6 col-md-6 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<div class="d-flex align-items-center justify-content-between mb-2">
+								<div class="d-flex align-items-center">
+									<div>
+										<p class="fs-12 fw-medium mb-1 text-truncate">Total Users</p>
+										<h4 id="totalUsers">0</h4>
+									</div>
+								</div>
+								<div class="leave-report-icon">
+									<span class="p-2 border border-primary bg-transparent-primary rounded-3 d-flex align-items-center justify-content-center">
+										<i class="ti ti-user text-primary"></i>
+									</span>
+								</div>
+							</div>
+							<p class="fs-12 fw-normal d-flex align-items-center text-truncate">
+								<span id="totalUsersChange" class="fs-12 d-flex align-items-center me-1">
+									<i class="ti ti-arrow-wave-right-up me-1"></i>0%
+								</span> from last week
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Active Users -->
+				<div class="col-lg-6 col-md-6 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<div class="d-flex align-items-center justify-content-between mb-2">
+								<div class="d-flex align-items-center">
+									<div>
+										<p class="fs-12 fw-medium mb-1 text-truncate">Active Users</p>
+										<h4 id="activeUsers">0</h4>
+									</div>
+								</div>
+								<div class="leave-report-icon">
+									<span class="p-2 border border-success bg-transparent-success rounded-3 d-flex align-items-center justify-content-center">
+										<i class="ti ti-user-check text-success"></i>
+									</span>
+								</div>
+							</div>
+							<p class="fs-12 fw-normal d-flex align-items-center text-truncate">
+								<span id="activeUsersChange" class="fs-12 d-flex align-items-center me-1">
+									<i class="ti ti-arrow-wave-right-up me-1"></i>0%
+								</span> from last week
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- New Users -->
+				<div class="col-lg-6 col-md-6 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<div class="d-flex align-items-center justify-content-between mb-2">
+								<div class="d-flex align-items-center">
+									<div>
+										<p class="fs-12 fw-medium mb-1 text-truncate">New Users</p>
+										<h4 id="newUsers">0</h4>
+									</div>
+								</div>
+								<div class="leave-report-icon">
+									<span class="p-2 border border-skyblue bg-transparent-skyblue rounded-3 d-flex align-items-center justify-content-center">
+										<i class="ti ti-user-up text-skyblue"></i>
+									</span>
+								</div>
+							</div>
+							<p class="fs-12 fw-normal d-flex align-items-center text-truncate">
+								<span id="newUsersChange" class="fs-12 d-flex align-items-center me-1">
+									<i class="ti ti-arrow-wave-right-up me-1"></i>0%
+								</span> from last week
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Inactive Users -->
+				<div class="col-lg-6 col-md-6 d-flex">
+					<div class="card flex-fill">
+						<div class="card-body">
+							<div class="d-flex align-items-center justify-content-between mb-2">
+								<div class="d-flex align-items-center">
+									<div>
+										<p class="fs-12 fw-medium mb-1 text-truncate">Inactive Users</p>
+										<h4 id="inactiveUsers">0</h4>
+									</div>
+								</div>
+								<div class="leave-report-icon">
+									<span class="p-2 border border-danger bg-transparent-danger rounded-3 d-flex align-items-center justify-content-center">
+										<i class="ti ti-user-pause text-danger"></i>
+									</span>
+								</div>
+							</div>
+							<p class="fs-12 fw-normal d-flex align-items-center text-truncate">
+								<span id="inactiveUsersChange" class="fs-12 d-flex align-items-center me-1">
+									<i class="ti ti-arrow-wave-right-up me-1"></i>0%
+								</span> from last week
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-header border-0 pb-0">
+					<div class="d-flex flex-wrap justify-content-between align-items-center">
+						<div class="d-flex align-items-center ">
+							<span class="me-2"><i class="ti ti-chart-bar text-danger"></i></span>
+							<h5>Users</h5>
+						</div>
+						<div class="d-flex align-items-center">
+							<p class="d-inline-flex align-items-center me-2 mb-0">
+								<i class="ti ti-square-filled fs-12 text-success me-2"></i>
+								Active Users
+							</p>
+							<p class="d-inline-flex align-items-center mb-0 me-2">
+								<i class="ti ti-square-filled fs-12 text-light me-2"></i>
+								Inactive Users
+							</p>
+						</div>
+						<div class="dropdown year-dropdown">
+							<a href="javascript:void(0);" class="dropdown-toggle btn btn-sm fs-12 btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+								This Year
+							</a>
+							<ul class="dropdown-menu dropdown-menu-end p-2">
+								<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2025</a></li>
+								<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a></li>
+								<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="card-body py-0">
+					<div id="user-chart"> </div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+			<h5>Users List</h5>
+			<div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
+				<div class="me-3">
+					<div class="input-icon-end position-relative">
+						<input type="text" class="form-control date-range bookingrange" placeholder="dd/mm/yyyy - dd/mm/yyyy">
+						<span class="input-icon-addon">
+							<i class="ti ti-chevron-down"></i>
+						</span>
+					</div>
+				</div>
+				<div class="dropdown me-3 Role-dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Role
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-id="">Select Role</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-id="3">Employee</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-id="9">Client</a>
+						</li>
+					</ul>
+				</div>
+				<div class="dropdown me-3 status-dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Select Status
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-id="">Select Status</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-id="true">Active</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-id="false">Inactive</a>
+						</li>
+					</ul>
+				</div>
+				<div class="dropdown sort-dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Sort By : Ascending
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-value="RECENTLYADDED">Recently Added</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-value="ASCENDING">Ascending</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-value="DESCENDING">Descending</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-value="LASTMONTH">Last Month</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" class="dropdown-item rounded-1" data-value="LAST7DAYS">Last 7 Days</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="card-body p-0">
+			<div class="custom-datatable-filter table-responsive">
+				<table class="table datatable" id="usertable">
+					<thead class="thead-light" >
+						<tr>
+							@* <th class="no-sort">
+								<div class="form-check form-check-md">
+									<input class="form-check-input" type="checkbox" id="select-all">
+								</div>
+							</th> *@
+							<th class="text-center">#</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Created Date</th>
+							<th>Role</th>
+							<th>Status</th>
+						</tr>
+					</thead>
+					<tbody>
+
+					</tbody>
+
+ 		</table>
+			</div>
+		</div>
+	</div>
+
+</div>
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/common/common.js"></script>
+<script src="~/js/user/user.js"></script>
+<script>
+		$(document).ready(function () {
+		loadUserSummary();
+			let currentYear = new Date().getFullYear();
+	loadUserChart(currentYear);
+
+	// Handle YEAR dropdown
+	$(".year-dropdown .dropdown-item").on("click", function () {
+		let year = $(this).text().trim();
+		loadUserChart(year);
+		$(this).closest(".dropdown").find(".dropdown-toggle").text(year);
+	});
+
+	// Handle ROLE dropdown
+	$(".Role-dropdown .dropdown-item").on("click", function () {
+		let role = $(this).text().trim();
+		$("#selectedRole").val($(this).data("id"));
+		$(this).closest(".dropdown").find(".dropdown-toggle").text(role);
+		// Optionally reload table with role filter
+	});
+
+	// Handle STATUS dropdown
+	$(".status-dropdown .dropdown-item").on("click", function () {
+		let status = $(this).text().trim();
+		$("#selectedStatus").val($(this).data("id"));
+		$(this).closest(".dropdown").find(".dropdown-toggle").text(status);
+		// Optionally reload table with status filter
+	});
+
+	// Handle SORT dropdown
+	$(".sort-dropdown .dropdown-item").on("click", function () {
+		let sort = $(this).text().trim();
+		$("#selectedSort").val($(this).data("value"));
+		$(this).closest(".dropdown").find(".dropdown-toggle").text("Sort By : " + sort);
+		// Optionally reload table with sorting
+	});
+	});
+
+	function loadUserSummary() {
+		$.ajax({
+			url: '/User/GetUserSummary',  // <-- your controller endpoint
+			type: 'GET',
+			success: function (data) {
+				if (data) {
+					// Set counts
+					$("#totalUsers").text(data.totalUsers);
+					$("#activeUsers").text(data.activeUsers);
+					$("#inactiveUsers").text(data.inactiveUsers);
+					$("#newUsers").text(data.newUsers);
+
+					// Percentages with color handling
+					setPercentage("#totalUsersChange", data.totalUsersPercentageChange);
+					setPercentage("#activeUsersChange", data.activeUsersPercentageChange);
+					setPercentage("#inactiveUsersChange", data.inactiveUsersPercentageChange);
+					setPercentage("#newUsersChange", data.newUsersPercentageChange);
+				}
+			},
+			error: function (xhr, status, error) {
+				console.error("Error loading summary:", error);
+			}
+		});
+	}
+
+	function setPercentage(selector, value) {
+		let el = $(selector);
+		let icon = value >= 0 ? "ti ti-arrow-wave-right-up" : "ti ti-arrow-wave-right-down";
+		let colorClass = value >= 0 ? "text-success" : "text-danger";
+
+		el.html(`<i class="${icon} me-1"></i>${value}%`);
+		el.removeClass("text-success text-light").addClass(colorClass);
+	}
+	function loadUserChart(year) {
+		$.getJSON('/User/GetUserChart', { year: year }, function (res) {
+			// Always 12 months
+			let allMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+							 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+			// Map API data into fixed 12-month slots
+			let activeData = allMonths.map(m => {
+				let found = res.find(x => x.month.startsWith(m));
+				return found ? found.activeUsers : 0;
+			});
+
+			let inactiveData = allMonths.map(m => {
+				let found = res.find(x => x.month.startsWith(m));
+				return found ? found.inactiveUsers : 0;
+			});
+
+			let options = {
+				chart: {
+					type: 'bar',
+					height: 180,
+					stacked: true,
+					toolbar: { show: false }
+				},
+				plotOptions: {
+					bar: {
+						horizontal: false,
+						columnWidth: '35%' // narrower bar
+					}
+				},
+				series: [
+					{ name: 'Active Users', data: activeData },
+					{ name: 'Inactive Users', data: inactiveData }
+				],
+				xaxis: {
+					categories: allMonths,
+					labels: { rotate: -45 }
+				},
+				yaxis: {
+					min: 0,
+					max: 80,
+					tickAmount: 4, // 0,20,40,60,80
+					labels: { formatter: val => val.toFixed(0) }
+				},
+				colors: ['#28a745', '#f50b1c'], // green & red
+				legend: { show: false } // 🔴 hide series legend
+			};
+
+			$("#user-chart").empty();
+			let chart = new ApexCharts(document.querySelector("#user-chart"), options);
+			chart.render();
+		});
+	}
+
+
+
+</script>

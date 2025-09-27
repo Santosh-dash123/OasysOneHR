@@ -1,0 +1,652 @@
+﻿ @model IEnumerable<OneHR.Models.AssetsType>
+
+<style>
+	#gridViewContainer .card {
+		font-size: 0.85rem;
+		border-radius: 10px;
+	}
+
+	#gridViewContainer img {
+		width: 55px !important;
+		height: 55px !important;
+	}
+
+	#gridViewContainer h5 {
+		font-size: 0.95rem;
+		margin-bottom: 0.3rem;
+	}
+
+	#gridViewContainer .badge {
+		font-size: 0.7rem;
+		padding: 0.25em 0.5em;
+	}
+
+	#gridViewContainer p {
+		font-size: 0.75rem;
+		margin-bottom: 0.25rem;
+	}
+
+	#gridViewContainer .btn-sm {
+		padding: 0.2rem 0.5rem;
+		font-size: 0.75rem;
+	}
+
+	.border-top {
+		border-top: 1px solid #E5E7EB !important;
+		margin-top: 5px !important;
+	}
+</style>
+
+<div class="content" style="margin-top: 11px;">
+
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Assets</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../template/index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">
+						Assets
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Asset Type</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+			<div class="d-flex align-items-center gap-1">
+				<div class="me-0 mb-0">
+					<div class="d-flex align-items-center border bg-white rounded p-1 me-0 icon-list">
+						 
+						<a href="javascript:void(0);" class="btn btn-icon btn-sm bg-primary text-white me-1" id="listViewBtn">
+							<i class="ti ti-list-tree"></i>
+						</a>
+						<a href="javascript:void(0);" class="btn btn-icon btn-sm" id="gridViewBtn">
+							<i class="ti ti-layout-grid"></i>
+						</a>
+
+					</div>
+				</div>
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('assetsTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+							</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('assetsTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+							</a>
+						</li>
+					</ul>
+				</div>
+
+				<!-- Add Asset Button -->
+				<button class="btn btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_assets">
+					<i class="ti ti-circle-plus me-2"></i>Add Asset
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center justify-content-between">
+						<div class="d-flex align-items-center">
+							<div class="flex-shrink-0 me-2">
+								<span class="p-2 br-10 bg-pink-transparent border border-pink d-flex align-items-center justify-content-center">
+									<i class="ti ti-box text-pink fs-18"></i>
+								</span>
+							</div>
+							<div>
+								<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Total Asset Types</p>
+								<h4>@ViewBag.TotalAssetTypes</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center justify-content-between">
+						<div class="d-flex align-items-center">
+							<div class="flex-shrink-0 me-2">
+								<span class="p-2 br-10 bg-success-transparent border border-success d-flex align-items-center justify-content-center">
+									<i class="ti ti-tag fs-18"></i>
+								</span>
+							</div>
+							<div>
+								<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Total Brands</p>
+								<h4>@ViewBag.TotalBrands</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center justify-content-between">
+						<div class="d-flex align-items-center">
+							<div class="flex-shrink-0 me-2">
+								<span class="p-2 br-10 bg-danger-transparent border border-danger d-flex align-items-center justify-content-center">
+									<i class="ti ti-check fs-18"></i>
+								</span>
+							</div>
+							<div>
+								<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Active Assets</p>
+								<h4>@ViewBag.ActiveAssets</h4>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-3">
+							<span class="p-2 br-10 bg-danger-transparent border border-danger d-flex align-items-center justify-content-center">
+								<i class="ti ti-alert-circle fs-20 text-danger"></i>
+								<!-- Alternative: use ti-ban for blocked/inactive -->
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium text-gray-5 mb-1">Inactive Assets</p>
+							<h4>@ViewBag.InactiveAssets</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+
+	<div class="card shadow-sm">
+		<!-- Filters -->
+		<div class="card-body border-bottom">
+			<div class="row g-3 align-items-center">
+				<!-- Left side: Search box -->
+				<div class="col-md-4">
+					<h4>Filterization</h4>
+				</div>
+
+				<!-- Right side: Sort Filter -->
+				<div class="col-md-8 d-flex justify-content-md-end">
+
+					<div class="dropdown me-3">
+						<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" id="statusdrp" data-bs-toggle="dropdown">
+							Select Status
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end p-3">
+							<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+							<li><a href="#" class="dropdown-item filter-status" data-status="1">Active</a></li>
+							<li><a href="#" class="dropdown-item filter-status" data-status="0">InActive</a></li>
+						</ul>
+					</div>
+					<div class="dropdown">
+						<a href="#" class="btn btn-white dropdown-toggle d-inline-flex align-items-center" id="sortdrp" data-bs-toggle="dropdown">
+							Sort By: Last 7 Days
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end" id="sortFilter">
+							<a href="#" class="dropdown-item filter-sort" data-filter="recentlyadded">Recently Added</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="asc">Ascending</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="desc">Descending</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="lastmonth">Last Month</a>
+							<a href="#" class="dropdown-item filter-sort" data-filter="last7days">Last 7 Days</a>
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!-- Table -->
+		<div class="card-body p-0">
+			<div class="custom-datatable-filtertable-responsive">
+				<table class="table datatable" id="assetsTable">
+					<thead class="table-light">
+						<tr>
+							<th>Sl No.</th>
+							<th>Asset Category</th>
+							<th>Asset Name</th>
+							<th>AssetCode</th>
+							<th>Purchase Date</th>
+							<th>Warranty</th>
+							@*  <th>From Date</th>    
+                            <th>To Date</th> *@      
+							<th>Amount</th>
+							<th>Status</th>
+							<th class="text-center">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@{
+							var count = 1;
+						}
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td style="text-align:center!important;">@count</td>
+								<td>@item.AssetCategory</td>
+								<td>@item.AssetName</td>
+								<td>@item.AssetCode</td>
+								<td>@item.PurchaseDate?.ToString("dd-MM-yyyy")</td>
+								<td>@item.Warranty</td>
+								@*   <td>@item.FromDate?.ToString("dd-MM-yyyy")</td>
+                                <td>@item.ToDate?.ToString("dd-MM-yyyy")</td> *@
+								<td>@item.Amount?.ToString("C")</td>
+
+								<td class="status" data-status="@(item.Status == "Active" ? 1 : 0)">
+									<span class="badge @(item.Status == "Active" ? "bg-success" : "bg-danger")">
+										@item.Status
+									</span>
+								</td>
+								<td class="text-center">
+									<div class="d-flex justify-content-center gap-3">
+										<!-- View -->
+										<button type="button" class="btn btn-lg p-0 view-btn"
+												data-id="@item.ID"
+												style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-eye"></i>
+										</button>
+
+										<!-- Edit -->
+										<button type="button" class="btn btn-lg p-0 edit-btn"
+												data-id="@item.ID"
+												style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-edit"></i>
+										</button>
+
+										<!-- Delete -->
+										<button type="button" class="btn btn-lg p-0 delete-btn"
+												data-id="@item.ID"
+												style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-trash"></i>
+										</button>
+
+									</div>
+								</td>
+
+							</tr>
+							count++;
+						}
+					</tbody>
+
+				</table>
+			</div>
+
+
+			<!-- GRID VIEW -->
+			<div class="row g-4 p-3" id="gridViewContainer">
+				@foreach (var asset in Model)
+				{
+					<div class="col-12 col-sm-6 col-md-4 col-lg-3">
+						<div class="card h-100 shadow-sm border-0 position-relative overflow-hidden">
+
+							<!-- Top Right Menu -->
+							<div class="position-absolute top-2 end-2 zindex-1">
+								<div class="dropdown">
+									<button class="btn btn-sm btn-light rounded-circle p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+										<i class="ti ti-dots-vertical"></i>
+									</button>
+									<ul class="dropdown-menu dropdown-menu-end p-2 shadow-sm">
+										<li>
+											<a href="javascript:void(0);" class="dropdown-item edit-btn" data-id="@asset.ID">
+												<i class="ti ti-edit me-1"></i> Edit
+											</a>
+										</li>
+										<li>
+											<a href="javascript:void(0);" class="dropdown-item delete-btn" data-id="@asset.ID">
+												<i class="ti ti-trash me-1"></i> Delete
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+
+							<!-- Card Body -->
+							<div class="card-body d-flex flex-column text-center pt-4">
+								<!-- Image -->
+								<img src="@(string.IsNullOrEmpty(asset.ImagePath) ? "/assets/img/no-image.png" : asset.ImagePath)"
+									 class="rounded-circle border border-2 mb-3 mx-auto"
+									 width="70" height="70"
+									 alt="@asset.AssetName" />
+
+								<!-- Title -->
+								<h5 class="fw-semibold mb-1">
+									<a href="javascript:void(0);" onclick="viewAssets(@asset.ID)" class="text-decoration-none text-dark">
+										@asset.AssetName
+									</a>
+								</h5>
+								<span class="badge bg-light text-dark fs-10 fw-medium mb-3">@asset.BrandName</span>
+
+								<!-- Details -->
+								<div class="text-start small text-muted mb-3">
+									<p class="mb-1"><strong>Category:</strong> @asset.AssetCategory</p>
+									<p class="mb-1"><strong>Code:</strong> @asset.AssetCode</p>
+									<p class="mb-1"><strong>Purchase:</strong> @asset.PurchaseDate?.ToString("dd-MM-yyyy")</p>
+									<p class="mb-1"><strong>Warranty:</strong> @asset.Warranty</p>
+									<p class="mb-0"><strong>Amount:</strong> @asset.Amount?.ToString("C")</p>
+								</div>
+
+								<!-- Status + View Button -->
+								<div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+									<span class="badge @(asset.Status == "Active" ? "bg-success" : "bg-danger")"
+										  data-status="@(asset.Status == "Active" ? 1 : 0)">
+										@asset.Status
+									</span>
+									<button class="btn btn-sm btn-outline-primary" onclick="viewAssets(@asset.ID)">View</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+		</div>
+
+	</div>
+
+
+
+	<!-- ADD ASSET MODAL -->
+	<div class="modal fade" id="add_assets" tabindex="-1">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Add Asset</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<form id="addAssetTypeForm">
+
+					<input type="hidden" name="AssetId" id="AssetId" />
+					<div class="modal-body row g-3">
+
+						<div class="d-flex align-items-center justify-content-between bg-light w-100 rounded p-3 mb-4">
+							<div class="d-flex align-items-center">
+								<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+
+									<img id="addPreview" src="../assets/img/profiles/avatar-30.jpg"
+										 alt="Profile Image" class="rounded-circle" width="120" height="120">
+								</div>
+
+								<div class="profile-upload">
+									<div class="mb-2">
+										<h6 class="mb-1">Upload Profile Image</h6>
+										<p class="fs-12 text-muted">Image should be below 4 MB</p>
+									</div>
+									<div class="profile-uploader d-flex align-items-center">
+										<label class="drag-upload-btn btn btn-sm btn-primary me-2 mb-0">
+											Upload
+											<input type="file" name="AssetImage" id="addimage" class="form-control mb-2"
+												   accept="image/*" onchange="previewImage(this, 'addPreview')" />
+										</label>
+										<a href="javascript:void(0);" class="btn btn-light btn-sm" onclick="resetProfileImage()">Cancel</a>
+									</div>
+								</div>
+							</div>
+							<div>
+								<button type="button" id="voiceBtn" class="btn btn-outline-primary btn-sm d-flex align-items-center" title="Speak Here It Will Automatically Fill Your Field ...">
+									<i class="bi bi-mic"></i>
+								</button>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Asset Category</label>
+							<select class="form-select" name="AssetCategory" id="CategoryAddDropdown"></select>
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Asset Name</label>
+							<input type="text" class="form-control" name="AssetName" id="assname">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Brand Name</label>
+							<select class="form-select" name="BrandId" id="BrandDropdown"></select>
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">Purchase Date</label>
+							<input type="text" class="form-control datetimepicker" name="PurchaseDate" id="PurchaseDate" placeholder="dd/mm/yyyy">
+						</div>
+
+
+
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">From Date</label>
+							<input type="text" class="form-control datetimepicker" name="FromDate" id="FromDate" placeholder="dd/mm/yyyy">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">To Date</label>
+							<input type="text" class="form-control datetimepicker" name="ToDate" id="ToDate" placeholder="dd/mm/yyyy" onchange="calculateWarranty()">
+						</div>
+
+
+						<div class="col-md-6">
+							<label class="form-label">Warranty</label>
+							<input type="text" class="form-control" name="Warranty" id="Warranty" readonly>
+						</div>
+						<div class="col-md-6">
+							<label class="form-label">Amount</label>
+							<input type="number" class="form-control" name="Amount" id="Amount" step="0.01">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Status</label>
+							<select class="form-select" name="Status" id="addstatus">
+								<option value="">-Select-</option>
+								<option>Active</option>
+								<option>Inactive</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="modal-footer gap-2">
+						<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+						<button type="submit" class="btn btn-primary">Save Asset</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- EDIT ASSET MODAL -->
+	<div class="modal fade" id="edit_assets" tabindex="-1">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Edit Asset</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<form id="editAssetTypeForm">
+					<input type="hidden" name="ID" id="editAssettypeId">
+					<input type="hidden" name="AssetId" id="editAssetId">
+					<div class="modal-body row g-3">
+
+						<!-- Image Preview Section -->
+						<div class="d-flex align-items-center justify-content-between bg-light w-100 rounded p-3 mb-4">
+							<div class="d-flex align-items-center">
+								<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+									<img id="editPreview" src="/assets/img/no-image.png" alt="img" class="rounded-circle" width="120" height="120">
+								</div>
+								<div class="profile-upload">
+									<div class="mb-2">
+										<h6 class="mb-1">Edit Image</h6>
+										<p class="fs-12 text-muted">Image should be below 4 MB</p>
+									</div>
+									<div class="profile-uploader d-flex align-items-center">
+										<label class="drag-upload-btn btn btn-sm btn-primary me-2 mb-0">
+											Upload
+											<input type="file" name="AssetImage" id="editimg" class="form-control mb-2"
+												   accept="image/*" onchange="previewImage(this, 'editPreview')" />
+											@* <div id="editimg" class="text-bg-light small mt-1"></div> *@
+										</label>
+										<a href="javascript:void(0);" class="btn btn-light btn-sm" onclick="
+                                              this.previousElementSibling.querySelector('input[type=file]').value = '';
+                                              document.getElementById('editPreview').src = '/assets/img/no-image.png';">Cancel</a>
+									</div>
+								</div>
+							</div>
+						</div>
+
+
+						<div class="col-md-6">
+							<label class="form-label">Asset Category</label>
+							<select class="form-select" name="AssetCategory" id="CategoryEditDropdown"></select>
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Asset Name</label>
+							<input type="text" class="form-control" name="AssetName" id="AssetName">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Brand Name</label>
+							<select class="form-select" name="BrandId" id="BrandEditDropdown"></select>
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Asset Code</label>
+							<input type="text" class="form-control" name="AssetCode" id="AssetCode">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">Purchase Date</label>
+							<input type="text" class="form-control datetimepicker" name="PurchaseDate" id="PurchaseDate" placeholder="dd-mm-yyyy">
+						</div>
+
+
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">From Date</label>
+							<input type="text" class="form-control datetimepicker" name="FromDate" id="FromDateedit" placeholder="dd-mm-yyyy">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">To Date</label>
+							<input type="text" class="form-control datetimepicker" name="ToDate" id="ToDateedit" placeholder="dd-mm-yyyy">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Warranty</label>
+							<input type="text" class="form-control" name="Warranty" id="Warrantyedit" readonly>
+						</div>
+
+
+						<div class="col-md-6">
+							<label class="form-label">Amount</label>
+							<input type="number" class="form-control" name="Amount" id="Amountedit" step="0.01">
+						</div>
+
+						<div class="col-md-6">
+							<label class="form-label">Status</label>
+							<select class="form-select" name="Status" id="editstatus">
+								<option value="">-Select-</option>
+								<option>Active</option>
+								<option>Inactive</option>
+							</select>
+						</div>
+
+					</div>
+
+					<div class="modal-footer gap-2">
+						<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+						<button type="submit" class="btn btn-primary">Update Asset</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- VIEW ASSET MODAL -->
+	<div class="modal fade" id="view_assets" tabindex="-1">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content shadow-sm rounded-3 border-0">
+
+				<!-- Header -->
+				<div class="modal-header  ">
+					<h5 class="modal-title fw-semibold">Asset Details</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="col-md-12">
+					<div class="d-flex align-items-center bg-light w-100 rounded p-3 mb-4">
+						<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+							<img id="viewContactImage" src="/assets/img/no-image.png" alt="Asset Image" class="rounded-circle" width="120" height="120">
+						</div>
+						<div class="profile-info">
+							<h5 class="mb-1" id="viewFullName">ASSET NAME </h5>
+							<p class="text-muted mb-0" id="viewJobTitle">Job Title</p>
+						</div>
+					</div>
+				</div>
+				<!-- Body -->
+				<div class="modal-body row g-3">
+					<div class="col-md-6">
+						<label class="form-label">Asset Category</label>
+						<div class="form-control   border" id="viewAssetCategory">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Asset Name</label>
+						<div class="form-control   border" id="viewAssetName">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Brand Name</label>
+						<div class="form-control   border" id="viewBrandName">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Asset Code</label>
+						<div class="form-control   border" id="viewAssetCode">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Status</label>
+						<div class="form-control  border" id="viewStatus">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Purchase Date</label>
+						<div class="form-control  border" id="viewPurchaseDate">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Warranty</label>
+						<div class="form-control   border" id="viewWarranty">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">From Date</label>
+						<div class="form-control   border" id="viewFromDate">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">To Date</label>
+						<div class="form-control  border" id="viewToDate">-</div>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Amount</label>
+						<div class="form-control border" id="viewAmount">-</div>
+					</div>
+				</div>
+
+				<!-- Footer -->
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="~/js/jquery-3.6.0.min.js"></script>
+	<script src="~/js/assets/assetstype.js"></script>
+	<script src="~/js/common/common.js"></script>
+

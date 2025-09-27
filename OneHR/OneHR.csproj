@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\Home\departments.cshtml" />
+    <Content Remove="Views\Home\designations.cshtml" />
+    <Content Remove="Views\Home\domain.cshtml" />
+    <Content Remove="Views\Home\employee-details.cshtml" />
+    <Content Remove="Views\Home\employee-report.cshtml" />
+    <Content Remove="Views\Home\employee-salary.cshtml" />
+    <Content Remove="Views\Home\employees-grid.cshtml" />
+    <Content Remove="Views\Home\employees.cshtml" />
+    <Content Remove="Views\Home\error-404.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\Project\" />
+    <Folder Include="Views\CRM\" />
+    <Folder Include="Views\Attendance\" />
+    <Folder Include="Views\Tickets\" />
+    <Folder Include="wwwroot\uploads\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Views\Home\departments.cshtml" />
+    <None Include="Views\Home\designations.cshtml" />
+    <None Include="Views\Home\domain.cshtml" />
+    <None Include="Views\Home\employee-details.cshtml" />
+    <None Include="Views\Home\employee-report.cshtml" />
+    <None Include="Views\Home\employee-salary.cshtml" />
+    <None Include="Views\Home\employees-grid.cshtml" />
+    <None Include="Views\Home\employees.cshtml" />
+    <None Include="Views\Home\error-404.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.13.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.36" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.36" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+  </ItemGroup>
+
+</Project>

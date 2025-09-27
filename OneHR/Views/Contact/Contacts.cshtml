@@ -1,0 +1,965 @@
+﻿
+<!-- Main Wrapper -->
+<div class="main-wrapper pt-3 ps-2 pe-2" style="height:615px;">
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Contacts</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">
+						CRM
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Contacts List</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+			@* 	<div class="me-2 mb-2">
+			<div class="d-flex align-items-center border bg-white rounded p-1 me-2 icon-list">
+				<a href="../template/contacts.hmtl" class="btn btn-icon btn-sm active bg-primary text-white me-1"><i class="ti ti-list-tree"></i></a>
+				<a href="../template/contacts-grid.html" class="btn btn-icon btn-sm"><i class="ti ti-layout-grid"></i></a>
+			</div>
+		</div> *@
+			<div class="me-2 mb-2">
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('contactsTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+							</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('contactsTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="mb-2">
+				<a href="#" data-bs-toggle="modal" data-bs-target="#add_contact" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Contact</a>
+			</div>
+			<div class="head-icons ms-2">
+				<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+					<i class="ti ti-chevrons-up"></i>
+				</a>
+			</div>
+		</div>
+	</div>
+	<!-- /Breadcrumb -->
+	<!-- Contact List -->
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+			<h5>Contact List</h5>
+			<div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
+				@* 	<div class="me-3">
+				<div class="input-icon-end position-relative">
+					<input type="text" class="form-control date-range bookingrange" placeholder="dd/mm/yyyy - dd/mm/yyyy">
+					<span class="input-icon-addon">
+						<i class="ti ti-chevron-down"></i>
+					</span>
+				</div>
+			</div> *@
+				<!-- Status Filter -->
+				<div class="dropdown me-3">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Select Status
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+						<li><a href="#" class="dropdown-item filter-status" data-status="1">Active</a></li>
+						<li><a href="#" class="dropdown-item filter-status" data-status="0">Inactive</a></li>
+					</ul>
+				</div>
+
+				<!-- Sort Filter -->
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Sort By : Last 7 Days
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li><a href="#" class="dropdown-item filter-sort" data-sort="RECENTLYADDED">Recently Added</a></li>
+						<li><a href="#" class="dropdown-item filter-sort" data-sort="ASCENDING">Ascending</a></li>
+						<li><a href="#" class="dropdown-item filter-sort" data-sort="DESCENDING">Descending</a></li>
+						<li><a href="#" class="dropdown-item filter-sort" data-sort="LASTMONTH">Last Month</a></li>
+						<li><a href="#" class="dropdown-item filter-sort" data-sort="LAST7DAYS">Last 7 Days</a></li>
+					</ul>
+				</div>
+
+			</div>
+		</div>
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table class="table datatable" id="contactsTable">
+					<thead class="thead-light">
+						<tr>
+							<th>#</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Phone</th>
+							<th>Created Date</th>
+							<th>Status</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						@* <tr>
+							<td>
+								<div class="d-flex align-items-center file-name-icon">
+									<a href="../template/contact-details.html" class="avatar avatar-md border avatar-rounded">
+										<img src="../template/assets/img/users/user-49.jpg" class="img-fluid" alt="img">
+									</a>
+									<div class="ms-2">
+										<h6 class="fw-medium"><a href="../template/contact-details.html">Darlee Robertson</a></h6>
+										<span class="fs-12 fw-normal ">Facility Manager</span>
+									</div>
+								</div>
+							</td>
+							<td><a href="https://oasystspl.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d5b1b4a7b9b0b095b0adb4b8a5b9b0fbb6bab8">[email&#160;protected]</a></td>
+							<td>(163) 2459 315</td>
+							<td>
+								Germany
+							</td>
+							<td><span class="d-flex align-items-center"><i class="ti ti-star-filled text-warning me-2"></i>4.2</span></td>
+							<td>Hendry Milner</td>
+							<td>
+								<ul class="contact-icon d-flex align-items-center ">
+									<li><a href="#" class="p-1 rounded-circle contact-icon-mail d-flex align-items-center justify-content-center"><span class="d-flex align-items-center justify-content-center"><i class="ti ti-mail text-gray-5"></i></span></a></li>
+									<li><a href="#" class="p-1 rounded-circle contact-icon-call d-flex align-items-center justify-content-center"><span class="d-flex align-items-center justify-content-center"><i class="ti ti-phone-call text-gray-5"></i></span></a></li>
+									<li><a href="#" class="p-1 rounded-circle contact-icon-msg d-flex align-items-center justify-content-center"><span class="d-flex align-items-center justify-content-center"><i class="ti ti-message-2 text-gray-5"></i></span></a></li>
+									<li><a href="#" class="p-1 rounded-circle contact-icon-skype d-flex align-items-center justify-content-center"><span class="d-flex align-items-center justify-content-center"><i class="ti ti-brand-skype text-gray-5"></i></span></a></li>
+									<li><a href="#" class="p-1 rounded-circle contact-icon-facebook d-flex align-items-center justify-content-center"><span class="d-flex align-items-center justify-content-center"><i class="ti ti-brand-facebook text-gray-5"></i></span></a></li>
+								</ul>
+							</td>
+							<td>
+								<span class="badge badge-success d-inline-flex align-items-center badge-xs">
+									<i class="ti ti-point-filled me-1"></i>Active
+								</span>
+							</td>
+							<td>
+								<div class="action-icon d-inline-flex">
+									<a href="#" class="me-2" data-bs-toggle="modal" data-bs-target="#edit_contact"><i class="ti ti-edit"></i></a>
+									<a href="#" data-bs-toggle="modal" data-bs-target="#delete_modal"><i class="ti ti-trash"></i></a>
+								</div>
+							</td>
+						</tr> *@
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<!-- /Contact List -->
+	<!-- Add Contact -->
+	<div class="modal fade" id="add_contact">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Add New Contact</h4>
+					<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+						<i class="ti ti-x"></i>
+					</button>
+				</div>
+				<form>
+					<div class="contact-grids-tab">
+						<ul class="nav nav-underline" id="myTab" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#basic-info" type="button" role="tab" aria-selected="true">Basic Information</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="address-tab" data-bs-toggle="tab" data-bs-target="#address" type="button" role="tab" aria-selected="false" >Address</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="social-profile-tab" data-bs-toggle="tab" data-bs-target="#social-profile" type="button" role="tab" aria-selected="false" >Social Profiles</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="access-tab" data-bs-toggle="tab" data-bs-target="#access" type="button" role="tab" aria-selected="false">Access</button>
+							</li>
+
+						</ul>
+					</div>
+					<div class="tab-content" id="myTabContent">
+						<div class="tab-pane fade show active" id="basic-info" role="tabpanel" aria-labelledby="info-tab" tabindex="0">
+							<div class="modal-body pb-0 ">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="d-flex align-items-center justify-content-between bg-light w-100 rounded p-3 mb-4">
+
+											<div class="d-flex align-items-center">
+												<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+													<img id="profilePreview" src="../assets/img/profiles/avatar-30.jpg"
+														 alt="img" class="rounded-circle" width="120" height="120">
+												</div>
+
+												<div class="profile-upload">
+													<div class="mb-2">
+														<h6 class="mb-1">Upload Profile Image</h6>
+														<p class="fs-12 text-muted">Image should be below 4 MB</p>
+													</div>
+													<div class="profile-uploader d-flex align-items-center">
+														<label class="drag-upload-btn btn btn-sm btn-primary me-2 mb-0">
+															Upload
+															<input type="file" name="CompanyProfileImage" id="contactImage"
+																   class="form-control image-sign d-none"
+																   accept="image/*" onchange="previewProfileImage(event)">
+														</label>
+														<a href="javascript:void(0);"
+														   class="btn btn-light btn-sm" onclick="resetProfileImage()">Cancel</a>
+													</div>
+												</div>
+											</div>
+
+											<div>
+												<button type="button" id="voiceBtn" class="btn btn-outline-primary btn-sm d-flex align-items-center" title="Speak Here It Will Automatically Fill Your Field ...">
+													<i class="bi bi-mic"></i>
+												</button>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">First Name <span class="text-danger"> *</span></label>
+											<input type="text" id="FirstName" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Last Name</label>
+											<input type="text" id="LastName" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Job Title <span class="text-danger"> *</span></label>
+											<input type="text" id="JobTitle" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Company Name <span class="text-danger"> *</span></label>
+											<select class="form-select" id="Company">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Email</label>
+											<input type="email" id="Email" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Phone Number <span class="text-danger"> *</span></label>
+											<input type="text" id="PhoneNumber" class="form-control">
+										</div>
+									</div>
+
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Date of Birth <span class="text-danger"> *</span> </label>
+											<div class="input-icon-end position-relative">
+												<input type="text" class="form-control datetimepicker" id="dob" placeholder="dd/mm/yyyy">
+												@* <span class="input-icon-addon">
+													<i class="ti ti-calendar text-gray-7"></i>
+												</span> *@
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3 ">
+											<label class="form-label">Ratings <span class="text-danger"> *</span></label>
+											<div class="input-icon-end position-relative">
+												<input type="text" class="form-control" id="ratings">
+												@* <span class="input-icon-addon">
+													<i class="ti ti-star text-gray-6"></i>
+												</span> *@
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3 ">
+											<label class="form-label">Industry <span class="text-danger"> *</span></label>
+											<select class="form-select" id="Industry">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3 ">
+											<label class="form-label">Currency <span class="text-danger"> *</span></label>
+											<select class="form-select" id="Currency">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3 ">
+											<label class="form-label">Language <span class="text-danger"> *</span></label>
+											<select class="form-select" id="Language">
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+								<button type="button" class="btn btn-primary btn-next" onclick="ValidateBasicInfoTab()">Next</button>
+							</div>
+						</div>
+						<div class="tab-pane fade" id="address" role="tabpanel" aria-labelledby="address-tab" tabindex="0">
+							<div class="modal-body pb-0 ">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="mb-3">
+											<label class="form-label">Address <span class="text-danger"> *</span></label>
+											<input type="text" class="form-control" id="AddressValue">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Country <span class="text-danger"> *</span></label>
+											<select class="form-select" id="Country">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">State <span class="text-danger"> *</span></label>
+											<select class="form-select" id="State">
+												<option value="" selected>--Select--</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">City <span class="text-danger"> *</span></label>
+											<select class="form-select" id="City">
+												<option value="" selected>--Select--</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Zipcode  <span class="text-danger"> *</span></label>
+											<input type="text" class="form-control" id="Zipcode">
+										</div>
+									</div>
+
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+								<button type="button" class="btn btn-primary btn-next" onclick="ValidateAddressTab()">Next</button>
+							</div>
+						</div>
+						<div class="tab-pane fade" id="social-profile" role="tabpanel" aria-labelledby="social-profile-tab" tabindex="0">
+							<div class="modal-body pb-0 ">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Facebook</label>
+											<input type="text" id="facebookurl" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Twitter</label>
+											<input type="text" id="twitterurl" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">LinkedIn</label>
+											<input type="text" id="linkedinurl" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Whatsapp</label>
+											<input type="text" id="whatsappurl" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Instagram</label>
+											<input type="text" id="instagramurl" class="form-control">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+								<button type="button" class="btn btn-primary btn-next" onclick="ValidateSocialProfileTab()">Next</button>
+							</div>
+						</div>
+						<div class="tab-pane fade" id="access" role="tabpanel" aria-labelledby="access-tab" tabindex="0">
+							<div class="modal-body pb-0 ">
+								<div class="mb-4">
+									<h6 class="fs-14 fw-medium mb-1">Visibility</h6>
+									<div class="d-flex align-items-center">
+										<div class="form-check me-3">
+											<input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1" checked>
+											<label class="form-check-label text-dark" for="flexRadioDefault1">
+												Public
+											</label>
+										</div>
+										<div class="form-check me-3">
+											<input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" >
+											<label class="form-check-label text-dark" for="flexRadioDefault2">
+												Private
+											</label>
+										</div>
+									</div>
+								</div>
+								<div class="mb-3 col-md-3">
+									<label class="form-label">Status</label>
+									<select class="form-select" id="Status">
+										<option selected value="">Select</option>
+										<option value="true">Active</option>
+										<option value="false">Inactive</option>
+									</select>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2">Cancel</button>
+								<button type="button" id="btnSaveContact" class="btn btn-primary" onclick="ValidateAccessTab()">Save</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- /Add Contact -->
+
+	<!-- Edit Contact Modal -->
+	<div class="modal fade" id="edit_contact">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Edit Contact</h4>
+					<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+						<i class="ti ti-x"></i>
+					</button>
+				</div>
+				<form>
+					<div class="contact-grids-tab">
+						<ul class="nav nav-underline" id="myTab2" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button class="nav-link active" id="info-tab-edit" data-bs-toggle="tab" data-bs-target="#basic-info-edit" type="button" role="tab" aria-selected="true">Basic Information</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="address-tab-edit" data-bs-toggle="tab" data-bs-target="#address-edit" type="button" role="tab" aria-selected="false">Address</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="social-profile-tab-edit" data-bs-toggle="tab" data-bs-target="#social-profile-edit" type="button" role="tab" aria-selected="false">Social Profiles</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="access-tab-edit" data-bs-toggle="tab" data-bs-target="#access-edit" type="button" role="tab" aria-selected="false">Access</button>
+							</li>
+						</ul>
+					</div>
+					<div class="tab-content" id="myTabContentEdit">
+						<!-- Basic Information Tab -->
+						<div class="tab-pane fade show active" id="basic-info-edit" role="tabpanel" aria-labelledby="info-tab-edit" tabindex="0">
+							<div class="modal-body pb-0">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="d-flex align-items-center justify-content-between bg-light w-100 rounded p-3 mb-4">
+											<div class="d-flex align-items-center">
+												<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+													<img id="editcompanyimage" src="../assets/img/profiles/avatar-30.jpg" alt="img" class="rounded-circle" width="120" height="120">
+												</div>
+												<div class="profile-upload">
+													<div class="mb-2">
+														<h6 class="mb-1">Upload Profile Image</h6>
+														<p class="fs-12 text-muted">Image should be below 4 MB</p>
+													</div>
+													<div class="profile-uploader d-flex align-items-center">
+														<label class="drag-upload-btn btn btn-sm btn-primary me-2 mb-0">
+															Upload
+															<input type="file" name="CompanyProfileImage" id="contactImageEdit" class="form-control image-sign d-none" accept="image/*" onchange="EditPreviewProfileImage(event)">
+														</label>
+														<a href="javascript:void(0);" class="btn btn-light btn-sm" onclick="EditResetProfileImage()">Cancel</a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">First Name <span class="text-danger">*</span></label>
+											<input type="text" id="FirstNameEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Last Name</label>
+											<input type="text" id="LastNameEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Job Title <span class="text-danger">*</span></label>
+											<input type="text" id="JobTitleEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Company Name <span class="text-danger">*</span></label>
+											<select class="form-select" id="CompanyEdit">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Email</label>
+											<input type="email" id="EmailEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Phone Number <span class="text-danger">*</span></label>
+											<input type="text" id="PhoneNumberEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+											<div class="input-icon-end position-relative">
+												<input type="text" class="form-control datetimepicker" id="dobEdit" placeholder="dd/mm/yyyy">
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Ratings <span class="text-danger">*</span></label>
+											<div class="input-icon-end position-relative">
+												<input type="text" class="form-control" id="ratingsEdit">
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Industry <span class="text-danger">*</span></label>
+											<select class="form-select" id="IndustryEdit">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Currency <span class="text-danger">*</span></label>
+											<select class="form-select" id="CurrencyEdit">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="mb-3">
+											<label class="form-label">Language <span class="text-danger">*</span></label>
+											<select class="form-select" id="LanguageEdit">
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+								<button type="button" class="btn btn-primary btn-next" onclick="ValidateBasicInfoTabEdit()">Next</button>
+							</div>
+						</div>
+
+						<!-- Address Tab -->
+						<div class="tab-pane fade" id="address-edit" role="tabpanel" aria-labelledby="address-tab-edit" tabindex="0">
+							<div class="modal-body pb-0">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="mb-3">
+											<label class="form-label">Address <span class="text-danger">*</span></label>
+											<input type="text" class="form-control" id="AddressValueEdit">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Country <span class="text-danger">*</span></label>
+											<select class="form-select" id="CountryEdit">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">State <span class="text-danger">*</span></label>
+											<select class="form-select" id="StateEdit">
+												<option value="" selected>--Select--</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">City <span class="text-danger">*</span></label>
+											<select class="form-select" id="CityEdit">
+												<option value="" selected>--Select--</option>
+											</select>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Zipcode <span class="text-danger">*</span></label>
+											<input type="text" class="form-control" id="ZipcodeEdit">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+								<button type="button" class="btn btn-primary btn-next" onclick="ValidateAddressTabEdit()">Next</button>
+							</div>
+						</div>
+
+						<!-- Social Profile Tab -->
+						<div class="tab-pane fade" id="social-profile-edit" role="tabpanel" aria-labelledby="social-profile-tab-edit" tabindex="0">
+							<div class="modal-body pb-0">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Facebook</label>
+											<input type="text" id="facebookurlEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Twitter</label>
+											<input type="text" id="twitterurlEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">LinkedIn</label>
+											<input type="text" id="linkedinurlEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Whatsapp</label>
+											<input type="text" id="whatsappurlEdit" class="form-control">
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="mb-3">
+											<label class="form-label">Instagram</label>
+											<input type="text" id="instagramurlEdit" class="form-control">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+								<button type="button" class="btn btn-primary btn-next" onclick="ValidateSocialProfileTabEdit()">Next</button>
+							</div>
+						</div>
+
+						<!-- Access Tab -->
+						<div class="tab-pane fade" id="access-edit" role="tabpanel" aria-labelledby="access-tab-edit" tabindex="0">
+							<div class="modal-body pb-0">
+								<div class="mb-4">
+									<h6 class="fs-14 fw-medium mb-1">Visibility</h6>
+									<div class="d-flex align-items-center">
+										<div class="form-check me-3">
+											<input class="form-check-input" type="radio" name="flexRadioDefaultEdit" id="flexRadioDefault1Edit" checked>
+											<label class="form-check-label text-dark" for="flexRadioDefault1Edit">
+												Public
+											</label>
+										</div>
+										<div class="form-check me-3">
+											<input class="form-check-input" type="radio" name="flexRadioDefaultEdit" id="flexRadioDefault2Edit">
+											<label class="form-check-label text-dark" for="flexRadioDefault2Edit">
+												Private
+											</label>
+										</div>
+									</div>
+								</div>
+								<div class="mb-3 col-md-3">
+									<label class="form-label">Status</label>
+									<select class="form-select" id="StatusEdit">
+										<option selected value="">Select</option>
+										<option value="true">Active</option>
+										<option value="false">Inactive</option>
+									</select>
+								</div>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-light me-2">Cancel</button>
+								<button type="button" id="btnUpdateContact" class="btn btn-primary" onclick="ValidateAccessTabEdit()">Update</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- /Edit Contact -->
+
+	<!-- View Contact Modal -->
+	<div class="modal fade" id="view_contact">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">View Contact Details</h4>
+					<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+						<i class="ti ti-x"></i>
+					</button>
+				</div>
+				<div class="contact-grids-tab">
+					<ul class="nav nav-underline" id="myTabView" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link active" id="info-tab-view" data-bs-toggle="tab" data-bs-target="#basic-info-view" type="button" role="tab" aria-selected="true">Basic Information</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="address-tab-view" data-bs-toggle="tab" data-bs-target="#address-view" type="button" role="tab" aria-selected="false">Address</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="social-profile-tab-view" data-bs-toggle="tab" data-bs-target="#social-profile-view" type="button" role="tab" aria-selected="false">Social Profiles</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link" id="access-tab-view" data-bs-toggle="tab" data-bs-target="#access-view" type="button" role="tab" aria-selected="false">Access</button>
+						</li>
+					</ul>
+				</div>
+				<div class="tab-content" id="myTabContentView">
+					<!-- Basic Information Tab -->
+					<div class="tab-pane fade show active" id="basic-info-view" role="tabpanel" aria-labelledby="info-tab-view" tabindex="0">
+						<div class="modal-body pb-0">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="d-flex align-items-center bg-light w-100 rounded p-3 mb-4">
+										<div class="d-flex align-items-center justify-content-center avatar avatar-xxl rounded-circle border border-dashed me-3 flex-shrink-0 text-dark frames">
+											<img id="viewContactImage" src="../assets/img/profiles/avatar-30.jpg" alt="Contact Image" class="rounded-circle" width="120" height="120">
+										</div>
+										<div class="profile-info">
+											<h5 class="mb-1" id="viewFullName">Full Name</h5>
+											<p class="text-muted mb-0" id="viewJobTitle">Job Title</p>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">First Name</label>
+										<p class="form-control-plaintext" id="viewFirstName">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Last Name</label>
+										<p class="form-control-plaintext" id="viewLastName">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Job Title</label>
+										<p class="form-control-plaintext" id="viewJobTitleText">-</p>
+									</div>
+								</div>
+
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Company Name</label>
+										<p class="form-control-plaintext" id="viewCompanyName">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Email</label>
+										<p class="form-control-plaintext" id="viewEmail">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Phone Number</label>
+										<p class="form-control-plaintext" id="viewPhoneNumber">-</p>
+									</div>
+								</div>
+
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Date of Birth</label>
+										<p class="form-control-plaintext" id="viewDateOfBirth">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Ratings</label>
+										<p class="form-control-plaintext" id="viewRatings">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Industry</label>
+										<p class="form-control-plaintext" id="viewIndustry">-</p>
+									</div>
+								</div>
+
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Currency</label>
+										<p class="form-control-plaintext" id="viewCurrency">-</p>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Language</label>
+										<p class="form-control-plaintext" id="viewLanguage">-</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Address Tab -->
+					<div class="tab-pane fade" id="address-view" role="tabpanel" aria-labelledby="address-tab-view" tabindex="0">
+						<div class="modal-body pb-0">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Address</label>
+										<p class="form-control-plaintext" id="viewAddress">-</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Country</label>
+										<p class="form-control-plaintext" id="viewCountry">-</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">State</label>
+										<p class="form-control-plaintext" id="viewState">-</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">City</label>
+										<p class="form-control-plaintext" id="viewCity">-</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Zipcode</label>
+										<p class="form-control-plaintext" id="viewZipcode">-</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Social Profile Tab -->
+					<div class="tab-pane fade" id="social-profile-view" role="tabpanel" aria-labelledby="social-profile-tab-view" tabindex="0">
+						<div class="modal-body pb-0">
+							<div class="row">
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Facebook</label>
+										<p class="form-control-plaintext">
+											<span id="viewFacebook">-</span>
+											<a href="#" id="viewFacebookLink" class="ms-2 text-primary d-none" target="_blank">
+												<i class="ti ti-external-link"></i> Visit
+											</a>
+										</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Twitter</label>
+										<p class="form-control-plaintext">
+											<span id="viewTwitter">-</span>
+											<a href="#" id="viewTwitterLink" class="ms-2 text-primary d-none" target="_blank">
+												<i class="ti ti-external-link"></i> Visit
+											</a>
+										</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">LinkedIn</label>
+										<p class="form-control-plaintext">
+											<span id="viewLinkedIn">-</span>
+											<a href="#" id="viewLinkedInLink" class="ms-2 text-primary d-none" target="_blank">
+												<i class="ti ti-external-link"></i> Visit
+											</a>
+										</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">WhatsApp</label>
+										<p class="form-control-plaintext">
+											<span id="viewWhatsapp">-</span>
+											<a href="#" id="viewWhatsappLink" class="ms-2 text-primary d-none" target="_blank">
+												<i class="ti ti-external-link"></i> Chat
+											</a>
+										</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Instagram</label>
+										<p class="form-control-plaintext">
+											<span id="viewInstagram">-</span>
+											<a href="#" id="viewInstagramLink" class="ms-2 text-primary d-none" target="_blank">
+												<i class="ti ti-external-link"></i> Visit
+											</a>
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Access Tab -->
+					<div class="tab-pane fade" id="access-view" role="tabpanel" aria-labelledby="access-tab-view" tabindex="0">
+						<div class="modal-body pb-0">
+							<div class="row">
+								<div class="col-md-6">
+									<div class="mb-4">
+										<label class="form-label fw-semibold">Visibility</label>
+										<p class="form-control-plaintext">
+											<span id="viewVisibility" class="badge badge-success">Public</span>
+										</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-4">
+										<label class="form-label fw-semibold">Status</label>
+										<p class="form-control-plaintext">
+											<span id="viewStatus" class="badge badge-success">Active</span>
+										</p>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="mb-3">
+										<label class="form-label fw-semibold">Created Date</label>
+										<p class="form-control-plaintext" id="viewCreatedDate">-</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					@* <button type="button" class="btn btn-primary" onclick="editContactFromView()">
+						<i class="ti ti-edit me-1"></i> Edit Contact
+					</button> *@
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /View Contact -->
+</div>
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/common/common.js"></script>
+<script src="~/js/contacts/contacts.js"></script>

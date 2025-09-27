@@ -1,0 +1,252 @@
+﻿@model List<OneHR.Models.Holiday>
+
+
+<div class="content" style="padding: 11px;">
+
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Holidays</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../template/index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">Employee</li>
+					<li class="breadcrumb-item active" aria-current="page">Holidays</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+			<div class="dropdown year-dropdown me-2 mb-2">
+				<a href="javascript:void(0);" class="dropdown-toggle btn btn-sm fs-12 btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+					This Year
+				</a>
+				<ul class="dropdown-menu dropdown-menu-end p-2">
+					<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2025</a></li>
+					<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2024</a></li>
+					<li><a href="javascript:void(0);" class="dropdown-item rounded-1">2023</a></li>
+				</ul>
+			</div>
+			<div class="me-2 mb-2"> 
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('holidaytable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+							</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('holidaytable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="mb-2">
+				<a href="#" data-bs-toggle="modal" data-bs-target="#add_holiday"
+				   class="btn btn-primary d-flex align-items-center">
+					<i class="ti ti-circle-plus me-2"></i>Add Holiday
+				</a>
+			</div>
+		</div>
+	</div>
+	<!-- /Breadcrumb -->
+
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+			<h5>Filterization</h5>
+			<div class="dropdown me-3">
+				<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+					Select Status
+				</a>
+				<ul class="dropdown-menu dropdown-menu-end p-3">
+					<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="Upcoming">Upcoming</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="Ongoing">Ongoing</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="Expired">Expired</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="Rejected">Rejected</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="Pending for Approval">Pending for Approval</a></li>
+				</ul>
+			</div>
+
+		</div>
+
+		<div class="card-body p-0">
+			<div class="custom-datatable-filter table-responsive">
+				<table class="table datatable" id="holidaytable">
+					<thead class="thead-light">
+						<tr>
+							<th>#</th>
+							<th>Title</th>
+							<th>Date</th>
+							<th>Description</th>
+							<th>Status</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						@{
+							var count = 1;
+						}
+						@foreach (var item in Model)
+						{
+							<tr>
+								<td>@count</td>
+								<td>@item.HolidayName</td>
+								<td>@item.HolidayDate?.ToString("dd-MM-yyyy")</td>
+								<td style="white-space: pre-wrap;">@item.H_Description</td>
+								<td class="status">
+									@switch (item.StatusName)
+									{
+										case "Upcoming":
+											<span class="badge bg-primary">Upcoming</span>
+											break;
+										case "Ongoing":
+											<span class="badge bg-success">Ongoing</span>
+											break;
+										case "Expired":
+											<span class="badge bg-danger">Expired</span>
+											break;
+										case "Rejected":
+											<span class="badge bg-dark">Rejected</span>
+											break;
+										case "Pending for Approval":
+											<span class="badge bg-warning text-dark">Pending for Approval</span>
+											break;
+										default:
+											<span class="badge bg-secondary">@item.StatusName</span>
+											break;
+									}
+								</td>
+
+
+
+								<td class="text-center">
+									<div class="action-icon d-inline-flex gap-3">
+										<!-- Edit -->
+										<button type="button" class="btn btn-lg p-0 edit-btn"
+												data-id="@item.ID"
+												data-name="@item.HolidayName"
+												data-date="@item.HolidayDate?.ToString("yyyy-MM-dd")"
+												data-description="@item.H_Description"
+												data-statusid="@item.StatusId"
+												style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-edit"></i>
+										</button>
+										<!-- Delete -->
+										<button type="button" class="btn btn-lg p-0 delete-btn"
+												data-id="@item.ID"
+												style="background:none; border:none; box-shadow:none; color:#5d6364;">
+											<i class="ti ti-trash"></i>
+										</button>
+									</div>
+								</td>
+							</tr>
+							count++;
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Add Holiday Modal -->
+<div class="modal fade" id="add_holiday">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Add Holiday</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+			<form id="addHolidayForm">
+				<div class="modal-body pb-0">
+					<div class="row">
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Title</label>
+							<input type="text" id="holidayName" name="HolidayName" class="form-control">
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Date</label>
+							<input type="date" id="holidayDate" name="HolidayDate" class="form-control ">
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Description</label>
+							<textarea id="holidayDesc" name="H_Description" class="form-control summernote" rows="3"></textarea>
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Status</label>
+							<!-- Add Holiday Modal -->
+							<select id="holidayStatus" name="StatusId" class="form-select">
+								<option value="">--Select--</option>
+							</select>
+
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add Holiday</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Edit Holiday Modal -->
+<div class="modal fade" id="edit_holiday">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Holiday</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+			<form id="editHolidayForm">
+				<input type="hidden" id="editHolidayId" name="ID" />
+				<div class="modal-body pb-0">
+					<div class="row">
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Title</label>
+							<input type="text" id="editHolidayName" name="HolidayName" class="form-control">
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Date</label>
+							<input type="date" id="editHolidayDate" name="HolidayDate" class="form-control">
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Description</label>
+							<textarea id="editHolidayDesc" name="H_Description" class="form-control" rows="3"></textarea>
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Status</label>
+							<!-- Edit Holiday Modal -->
+							<select id="editHolidayStatus" name="StatusId" class="form-select">
+								<option value="">--Select--</option>
+							</select>
+
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Save Changes</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/common/common.js"></script>
+<script src="~/js/holiday/holiday.js"></script>
+ 

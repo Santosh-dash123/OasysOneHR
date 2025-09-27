@@ -1,0 +1,302 @@
+﻿ 
+<div class="content">
+
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Goal Tracking</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">Performance</li>
+					<li class="breadcrumb-item active" aria-current="page">Goal Tracking</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+			<!-- View toggle + Export -->
+			<div class="d-flex align-items-center mb-2 me-2 flex-wrap">
+				<div class="d-flex align-items-center border bg-white rounded p-1 me-2">
+					<a href="javascript:void(0);" class="btn btn-icon btn-sm bg-primary text-white me-1" id="listViewBtn">
+						<i class="ti ti-list-tree"></i>
+					</a>
+					<a href="javascript:void(0);" class="btn btn-icon btn-sm" id="gridViewBtn">
+						<i class="ti ti-layout-grid"></i>
+					</a>
+				</div>
+
+				<!-- Export dropdown -->
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('goalTrackingTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+							</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('goalTrackingTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="mb-2">
+				<a href="#" data-bs-toggle="modal" data-bs-target="#add_goal" class="btn btn-primary d-flex align-items-center">
+					<i class="ti ti-circle-plus me-2"></i>Add Goal
+				</a>
+			</div>
+			<div class="head-icons ms-2">
+				<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+					<i class="ti ti-chevrons-up"></i>
+				</a>
+			</div>
+		</div>
+	</div>
+	<!-- /Breadcrumb -->
+	<!-- Goal Tracking List -->
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+			<h5>Filterization</h5>
+			<div class="d-flex my-xl-auto right-content align-items-center flex-wrap gap-3">
+				<!-- Status Dropdown -->
+				<div class="dropdown me-0 status-dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Select Status
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+						<li><a href="#" class="dropdown-item filter-status" data-status="1">Active</a></li>
+						<li><a href="#" class="dropdown-item filter-status" data-status="0">Inactive</a></li>
+					</ul>
+				</div>
+
+				<!-- Sort Dropdown -->
+				<div class="dropdown sort-dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						Sort By : Ascending
+					</a>
+					<ul class="dropdown-menu dropdown-menu-end p-3">
+						<li><a href="#" class="dropdown-item rounded-1" data-value="RECENTLYADDED">Recently Added</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="ASCENDING">Ascending</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="DESCENDING">Descending</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="LASTMONTH">Last Month</a></li>
+						<li><a href="#" class="dropdown-item rounded-1" data-value="LAST7DAYS">Last 7 Days</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="card-body p-0">
+			<div class="custom-datatable-filter table-responsive">
+				<table class="table datatable" id="goalTrackingTable">
+					<thead>
+						<tr>
+							<th>Sl No.</th>                <!-- 0 -->
+							<th>Goal Type</th>             <!-- 1 -->
+							<th>Subject</th>               <!-- 2 -->
+							<th>Target Achievement</th>    <!-- 3 -->
+							<th>Name </th>                  <!-- 4 -->
+							<th>Start Date</th>            <!-- 5 -->
+							<th>End Date</th>              <!-- 6 -->
+							<th>Description</th>           <!-- 7 -->
+							<th>Status</th>                <!-- 8 -->
+							<th>Progress</th>              <!-- 9 -->
+							<th class="no-sort">Action</th> <!-- 10 -->
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- GRID VIEW -->
+		<div id="goalTrackingGridView" class="row g-4" style="display:none;"></div>
+
+	</div>
+
+</div>
+<div class="modal fade" id="add_goal">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Add Goal Tracking</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+			<div class="px-3 pt-3 mb-3">
+				<div class="d-flex align-items-center justify-content-center gap-2 px-3 py-2 border rounded bg-light">
+					<i class="ti ti-user text-primary"></i>
+					<span class="fw-semibold text-dark">@ViewBag.UserName</span>
+				</div>
+			</div>
+
+
+			<form id="addGoalForm">
+				<div class="modal-body pb-0">
+					<div class="row"> 
+
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Goal Type</label>
+							<select class="select" id="GoalTypeAddDropdown" name="GoalTypeId"></select>
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">Subject</label>
+							<input type="text" class="form-control" id="SubjectAdd" name="Subject">
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">Target Achievement</label>
+							<input type="text" class="form-control" id="TargetAchievementAdd" name="TargetAchievement">
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">Start Date</label>
+							<div class="input-icon-end position-relative">
+								<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy" id="StartDateAdd" name="StartDate">
+								<span class="input-icon-addon"> </span>
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">End Date</label>
+							<div class="input-icon-end position-relative">
+								<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy" id="EndDateAdd" name="EndDate">
+								<span class="input-icon-addon"> </span>
+							</div>
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Description</label>
+							<textarea class="form-control" id="DescriptionAdd" name="Description"></textarea>
+						</div>
+						<div class="row mb-3 align-items-center">
+							<!-- Status -->
+							<div class="col-md-6">
+								<label class="form-label">Status</label>
+								<select class="form-select" id="StatusAdd" name="Status">
+									<option value="">Select</option>
+									<option value="Active">Active</option>
+									<option value="Inactive">Inactive</option>
+								</select>
+							</div>
+
+							<!-- Progress -->
+							<div class="col-md-6">
+								<label class="form-label d-flex justify-content-between">
+									<span>Progress</span>
+									<span id="progressAddValue" class="fw-bold text-primary">0%</span>
+								</label>
+								<input type="range" id="progressAdd" name="Progress" class="form-range custom-range" min="0" value="0" max="100" step="1">
+							</div>
+						</div>
+
+
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add Goal Tracking</button>
+				</div>
+			</form>
+
+		</div>
+	</div>
+</div>
+<!-- Add Goal Tracking -->
+
+<!-- /Add Goal Tracking -->
+<!-- Edit Goal Tracking -->
+ 
+<div class="modal fade" id="edit_goal">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Goal Tracking</h4>
+				<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+					<i class="ti ti-x"></i>
+				</button>
+			</div>
+
+			<div class="px-3 pt-3 mb-3">
+				<div class="d-flex align-items-center justify-content-center gap-2 px-3 py-2 border rounded bg-light">
+					<i class="ti ti-user text-primary"></i>
+					<span class="fw-semibold text-dark">@ViewBag.UserName</span>
+				</div>
+			</div>
+
+			<form id="editGoalForm">
+				<input type="hidden" id="GoalIdEdit" name="Id">
+				<div class="modal-body pb-0">
+					<div class="row">
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Goal Type</label>
+							<select class="select" id="GoalTypeEditDropdown" name="GoalTypeId" ></select>
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">Subject</label>
+							<input type="text" class="form-control" id="SubjectEdit" name="Subject" readonly>
+
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">Target Achievement</label>
+							<input type="text" class="form-control" id="TargetAchievementEdit" name="TargetAchievement"> 
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">Start Date</label>
+							<div class="input-icon-end position-relative">
+								<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy" id="StartDateEdit" name="StartDate" readonly>
+								<span class="input-icon-addon"><i class="ti ti-calendar text-gray-7"></i></span>
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label">End Date</label>
+							<div class="input-icon-end position-relative">
+								<input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy" id="EndDateEdit" name="EndDate" readonly>
+								<span class="input-icon-addon"><i class="ti ti-calendar text-gray-7"></i></span>
+							</div>
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label">Description</label>
+							<textarea class="form-control" id="DescriptionEdit" name="Description"></textarea>
+						</div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label class="form-label">Status</label>
+								<select class="form-select" id="StatusEdit" name="Status">
+									<option value="">Select</option>
+									<option value="Active">Active</option>
+									<option value="Inactive">Inactive</option>
+								</select>
+							</div>
+
+							<div class="col-md-6 mb-3">
+								<label class="form-label d-flex justify-content-between">
+									<span>Progress</span>
+									<span id="progressEditValue" class="fw-bold text-primary">0%</span>
+								</label>
+								<input type="range" id="progressEdit" name="Progress" class="form-range custom-range" min="0" value="" max="100" step="1">
+							</div>
+						</div>
+					 
+
+
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Save Changes</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- /Edit Goal Tracking -->
+
+
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/apprisal/goal_tracking.js"></script>
+<script src="~/js/common/common.js"></script>

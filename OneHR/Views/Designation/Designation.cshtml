@@ -1,0 +1,279 @@
+﻿@model List<OneHR.Models.Designation>
+
+<div class="content">
+
+	<!-- Breadcrumb -->
+	<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+		<div class="my-auto mb-2">
+			<h2 class="mb-1">Designations</h2>
+			<nav>
+				<ol class="breadcrumb mb-0">
+					<li class="breadcrumb-item">
+						<a href="../index.html"><i class="ti ti-smart-home"></i></a>
+					</li>
+					<li class="breadcrumb-item">Employee</li>
+					<li class="breadcrumb-item active">Designations</li>
+				</ol>
+			</nav>
+		</div>
+		<div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+			<div class="me-2 mb-2">
+				<div class="dropdown">
+					<a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+						<i class="ti ti-file-export me-1"></i>Export
+					</a>
+					<ul class="dropdown-menu  dropdown-menu-end p-3">
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToPDF('designationTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+							</a>
+						</li>
+						<li>
+							<a href="javascript:void(0);" onclick="ExportUtils.exportTableToExcel('designationTable')" class="dropdown-item rounded-1">
+								<i class="ti ti-file-type-xls me-1"></i>Export as Excel
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="mb-2">
+				<a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#addDesignationModal"
+				   class="btn btn-primary d-flex align-items-center">
+					<i class="ti ti-circle-plus me-2"></i>Add Designation
+				</a>
+			</div>
+
+		</div>
+
+	</div>
+
+	<!-- count -->
+
+	<div class="row"> 
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-success-transparent border border-success d-flex align-items-center justify-content-center">
+								<i class="ti ti-tag fs-18 text-success"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Total Department</p>
+							<h4>@ViewBag.TotalDepartments</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-pink-transparent border border-pink d-flex align-items-center justify-content-center">
+								<i class="ti ti-layout-grid text-pink fs-18"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Total Designation</p>
+							<h4>@ViewBag.Totaldesignations</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-danger-transparent border border-danger d-flex align-items-center justify-content-center">
+								<i class="ti ti-check fs-18 text-danger"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Active Designation</p>
+							<h4>@ViewBag.Activedesignations</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xl-3 col-md-6 d-flex">
+			<div class="card flex-fill">
+				<div class="card-body">
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0 me-2">
+							<span class="p-2 br-10 bg-info-transparent border border-info d-flex align-items-center justify-content-center">
+								<i class="ti ti-alert-circle fs-18 text-info"></i>
+							</span>
+						</div>
+						<div>
+							<p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Inactive Designation</p>
+							<h4>@ViewBag.Inactivedesignations</h4>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Designation Table -->
+	<div class="card">
+		<div class="card-header d-flex justify-content-between align-items-center">
+			<h5 class="mb-0">Designation List</h5>
+			<div class="dropdown">
+				<a href="javascript:void(0);"
+				   class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+				   data-bs-toggle="dropdown">
+					Select Status
+				</a>
+				<ul class="dropdown-menu dropdown-menu-end p-3">
+					<li><a href="#" class="dropdown-item filter-status" data-status="">All</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="1">Active</a></li>
+					<li><a href="#" class="dropdown-item filter-status" data-status="0">InActive</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table class="table datatable" id="designationTable">
+					<thead class="thead-light">
+						<tr>
+							<th style="text-align:center;">@* <input type="checkbox" id="select-all"> *@Sl. No.</th>
+							<th>Designation</th>
+							<th>Department</th>
+							<th>Grade</th>
+							<th>Status</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@{
+							var count = 1;
+						}
+						@foreach (var item in Model)
+						{
+							<tr data-id="@item.Id">
+								<td style="width:15%;text-align:center;">@count</td>
+								@* <td><input type="checkbox" class="row-select"></td> *@
+								<td>@item.DesignationName</td>
+								<td>@(item.DepartmentName ?? "-")</td>
+								<td>@(item.GradeType ?? "-")</td>
+								<td class="status" data-status="@(item.StatusName == "Active" ? 1 : 0)">
+									<span class="badge @(item.StatusName == "Active" ? "bg-success" : "bg-danger")">
+										@item.StatusName
+									</span>
+								</td>
+								<td>
+									<a href="javascript:void(0);" class="edit-btn me-2"
+									   data-id="@item.Id"
+									   data-name="@item.DesignationName"
+									   data-dept="@item.DepartmentId"
+									   data-grade="@item.GradeId"
+									   data-status="@item.StatusId" style="background:none; border:none; box-shadow:none; color:#5d6364;">
+										<i class="ti ti-edit"></i>
+									</a>
+
+									<a href="javascript:void(0);" class="delete-btn" data-id="@item.Id" style="background:none; border:none; box-shadow:none; color:#5d6364;">
+										<i class="ti ti-trash"></i>
+									</a>
+								</td>
+							</tr>
+							count++;
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Add Designation Modal -->
+<div class="modal fade" id="addDesignationModal">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Add Designation</h4>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"><i class="ti ti-x"></i></button>
+			</div>
+			<form id="addDesignationForm">
+				<div class="modal-body">
+					<div class="mb-3">
+						<label class="form-label">Designation Name</label>
+						<input type="text" class="form-control" id="addDesignationName" name="DesignationName">
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Department</label>
+						<select class="form-select" id="DepartmentDropdown" name="DepartmentId"></select>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Grade</label>
+						<select class="form-select" id="GradeDropdown" name="GradeId"></select>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Status</label>
+						<select id="addStatus" class="form-select" name="StatusId">
+							<option value="">-- Select --</option>
+						</select>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add Designation</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Edit Designation Modal -->
+<div class="modal fade" id="editDesignationModal">
+	<div class="modal-dialog modal-dialog-centered modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Designation</h4>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"><i class="ti ti-x"></i></button>
+			</div>
+			<form id="editDesignationForm">
+				<input type="hidden" id="editDesignationId" name="Id">
+				<div class="modal-body">
+					<div class="mb-3">
+						<label class="form-label">Designation Name</label>
+						<input type="text" class="form-control" id="editDesignationName" name="DesignationName">
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Department</label>
+						<select class="form-select" id="DepartmentEditDropdown" name="DepartmentId"></select>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Grade</label>
+						<select class="form-select" id="GradeEditDropdown" name="GradeId"></select>
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Status</label>
+						<select id="editStatus" class="form-select" name="StatusId">
+							<option value="">-- Select --</option>
+						</select>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary">Save Changes</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+
+
+<script src="~/js/jquery-3.6.0.min.js"></script>
+<script src="~/js/designation/designation.js"></script>
+<script src="~/js/common/common.js"></script>
